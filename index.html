@@ -4,21 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c2255c">
-<title>축의금·조의금 계산기 · 경조사비 얼마 낼까, 관계와 식대로 계산</title>
-<meta name="description" content="결혼식 축의금, 장례식 조의금을 얼마 내야 할지 정해 드립니다. 상대와의 관계·참석 여부·같이 가는 인원·식대·예전에 내가 받은 금액을 넣으면 권장 금액과 그 근거를 함께 보여 줍니다. 상대가 공무원·교직원·언론인이면 청탁금지법 5만원 상한을 자동으로 알려 주고, 봉투 쓰는 법 미리보기와 주고받은 기록 장부까지 한 화면에 있습니다. 설치도 회원가입도 없이 브라우저에서 바로 씁니다.">
+<title>축의금·조의금 계산기 2026 · 경조사비 얼마 낼까, 관계와 식대로 계산</title>
+<meta name="description" content="결혼식 축의금, 장례식 조의금을 얼마 내야 할지 정해 드립니다. 상대와의 관계·참석 여부·같이 가는 인원·식대·예전에 내가 받은 금액을 넣으면 권장 금액과 그 근거를 함께 보여 줍니다. 2026년 예식장 식대(전국 중간 6만원·서울 8만원)와 최신 설문을 반영했고, 상대가 공무원·교직원·언론인이면 청탁금지법 5만원 상한을 자동으로 알려 줍니다. 결과는 그림·글·링크로 저장할 수 있고, 봉투 쓰는 법 미리보기와 주고받은 기록 장부까지 한 화면에 있습니다. 설치도 회원가입도 없이 브라우저에서 바로 씁니다.">
 <meta property="og:title" content="축의금·조의금 계산기 · 경조사비 얼마 낼까">
 <meta property="og:description" content="관계·참석 여부·식대·받은 금액을 넣으면 권장 금액과 근거가 나옵니다. 청탁금지법 5만원 상한 자동 확인, 봉투 쓰는 법까지.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://hwj-hub.github.io/gift_money/">
+<meta property="og:image" content="https://hwj-hub.github.io/gift_money/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="경조사비 계산기 — 관계·참석·식대로 축의금·조의금 권장 금액을 계산하고 봉투 쓰는 법까지">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
+  color-scheme:light dark;
   --bg:#faf6f3; --card:#fff; --card2:#faf6f7; --fg:#241019; --muted:#6e5560; --line:#efe2e6;
   --accent:#c2255c; --accent2:#f06595; --afg:#fff;
-  --ok:#0f766e; --okbg:#e6f4f2; --warn:#b45309; --warnbg:#fef4e6; --danger:#dc2626;
-  --shadow:0 1px 2px rgba(36,16,25,.05),0 8px 24px -14px rgba(36,16,25,.30);
+  --ok:#0f766e; --okbg:#e6f4f2; --warn:#b45309; --warnbg:#fef4e6; --danger:#c81e1e; --dangerbg:#fdecec;
+  --info:#475569; --infobg:#f1f3f6;
+  --shadow:0 1px 2px rgba(36,16,25,.05),0 8px 24px -14px rgba(36,16,25,.3);
   --r:16px;
 }
+/* 자리마다 색이 바뀐다 — 결혼 장미 · 장례 먹빛 · 돌 주황 · 개업 청록 */
 :root[data-occ="wedding"]{--accent:#c2255c;--accent2:#f06595}
 :root[data-occ="funeral"]{--accent:#3f5063;--accent2:#8497a8}
 :root[data-occ="firstbd"]{--accent:#c2410c;--accent2:#fb923c}
@@ -27,7 +36,8 @@
  :root{
   --bg:#161014; --card:#231a20; --card2:#1d151a; --fg:#f7ecf1; --muted:#bba7b1; --line:#3a2b33;
   --afg:#25101a;
-  --ok:#34d399; --okbg:#0f2a22; --warn:#fbbf24; --warnbg:#2a2110; --danger:#f87171;
+  --ok:#34d399; --okbg:#0f2a22; --warn:#fbbf24; --warnbg:#2a2110; --danger:#f87171; --dangerbg:#2c1414;
+  --info:#c3ccd8; --infobg:#1f242b;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
  }
  :root[data-occ="wedding"]{--accent:#f783ac;--accent2:#faa2c1}
@@ -36,18 +46,91 @@
  :root[data-occ="opening"]{--accent:#2dd4bf;--accent2:#5eead4}
 }
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);line-height:1.55;
+body{background:var(--bg);color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
   -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:940px;margin:0 auto;padding:0 14px calc(56px + env(safe-area-inset-bottom))}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(70px + env(safe-area-inset-bottom))}
+.hide{display:none !important}
+.nw{white-space:nowrap}
 
-/* ══ 광고 슬롯 ══ */
-.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;overflow:hidden}
+/* ══ 광고 슬롯 ══ 자리만 비워 두고 화면 폭에 맞는 크기를 AD 가 채운다.
+   크기를 미리 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다(애드핏: 광고 공간은 고정되어야 함) */
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;max-width:100%}
 .ad-top{width:320px;height:50px;max-width:100%}
 .ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);
   border-radius:8px;background:var(--card2);color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}
+/* ── 인앱 브라우저 안내 띠 ── 앱 안 WebView 는 파일을 내려받지 못한다 */
+.iabar{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);line-height:1.5}
+body.inapp .iabar{display:flex}
+.iabar .ia-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.iabar .ia-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.iabar .ia-go{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:#fff;border:0;border-radius:999px;
+  padding:9px 14px;min-height:38px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.iabar .ia-go{color:var(--afg)}}
+.iabar .ia-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+/* ── 앱 안에서 열었을 때 막는 창 ── 토스트(z-index 99)보다는 아래에 둔다 */
+.iamodal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(24,10,16,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+body.ia-lock{overflow:hidden}
+body.ia-lock .iamodal{display:flex}
+body.ia-lock .wrap{pointer-events:none}
+.iasheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:22px 18px 16px;text-align:center}
+.iasheet .iaic{font-size:34px;line-height:1;margin-bottom:10px}
+.iasheet h2{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.45}
+.iap{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.iap b{color:var(--fg);font-weight:800}
+.iasteps{text-align:left;margin:0 0 16px;padding:12px 14px 12px 32px;border-radius:12px;background:var(--card2);
+  font-size:13px;font-weight:600;color:var(--muted);line-height:1.7}
+.iasteps li+li{margin-top:5px}
+.iasteps b{color:var(--fg);font-weight:800}
+.iabtn{display:block;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;border:0;border-radius:12px;
+  padding:14px;min-height:52px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.iabtn{color:var(--afg)}}
+.iafine{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.iafine button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 8px;
+  text-decoration:underline;cursor:pointer;min-height:36px}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:12.5px;font-weight:700;line-height:1.6}
+.dwarn button{font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:0;
+  text-decoration:underline;cursor:pointer}
+.ad-lab{display:block;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);opacity:.7;margin:12px 0 -4px}
+body.no-ad .ad-slot,.ad-none{display:none !important}
+/* PC 옆 칸 — 결과 카드 바로 위 320×50 (좁은 화면에서는 숨긴다) */
+@media (max-width:979px){#ad-side{display:none}}
+@media (min-width:980px){#ad-side{margin:14px auto 0}}
+/* 본문 광고는 버튼·입력칸에서 넉넉히 떼어 놓는다 — 실수로 눌리는 자리는 금지 */
 
-header{text-align:center;padding:16px 0 4px}
+/* ── 하단 오버형 ── 콘텐츠를 가리지 않도록 본문 아래 여백을 같이 늘린다(애드핏: 콘텐츠를 덮는 배치 금지).
+   입력 중(아래 바가 떠 있을 때)에는 띄우지 않는다 — 핵심 행동 중 광고 노출 금지 조항 */
+#anchor{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));transform:translateY(120%);
+  /* 바 위쪽에 붙은 「광고」 라벨·닫기는 translateY 로 내려도 화면에 걸쳐 남는다 — 통째로 감춘다.
+     내려갈 때는 미끄러진 뒤(.22s) 감추고, 올라올 때는 바로 보이게 한다 */
+  visibility:hidden;pointer-events:none;transition:transform .22s,visibility 0s linear .22s}
+#anchor.on{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s,visibility 0s}
+#anchor .ad-slot{margin:0}
+#anchor .amk{position:absolute;left:10px;top:-11px;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
+/* 닫기는 광고 영역 밖에 둔다 — 광고 안에 닫기 버튼을 넣는 것은 금지(오클릭 방지) */
+#anchor .axl{position:absolute;right:6px;top:-38px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;box-shadow:var(--shadow)}
+#anchor .axl::before{content:'';position:absolute;inset:-6px}
+body.anch .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.anch #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (min-width:980px){#anchor{display:none}}
+
+/* ── 저장 완료 카드 ── 화면을 덮지 않고 본문 흐름 안에 펼친다 */
+#doneCard{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+#doneCard .ad-lab{margin-top:16px}
+.dmsg{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.6}
+.dsteps{margin:0;padding:0 0 0 20px;font-size:13px;font-weight:600;line-height:1.75;color:var(--muted)}
+.dsteps b{color:var(--fg);font-weight:800}
+
+header{text-align:center;padding:14px 0 2px}
 .logo{display:inline-flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .logo .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
@@ -57,61 +140,100 @@ header{text-align:center;padding:16px 0 4px}
 .badge{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);border:1px solid transparent}
 .badge.gray{background:var(--card2);color:var(--muted);border-color:var(--line)}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-top:14px}
-.card h2{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 12px;letter-spacing:.07em;
-  display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card h2 .n{color:var(--accent);letter-spacing:0}
-.hide{display:none !important}
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 
-/* ── 탭 ── */
+/* ── 탭 · 두 칸이 같이 바뀌므로 칸 위에 걸친다 ── */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.tab{flex:1 1 auto;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;
-  font-size:13px;font-weight:800;padding:10px 12px;border-radius:11px;cursor:pointer;min-height:46px;transition:.15s;white-space:nowrap}
+.tab{flex:1 1 0;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;
+  font-size:13.5px;font-weight:800;padding:10px 12px;border-radius:11px;cursor:pointer;min-height:46px;transition:.15s;white-space:nowrap}
 .tab:hover{border-color:var(--accent)}
 .tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
 @media (prefers-color-scheme:dark){.tab.on{color:var(--afg)}}
 @media (max-width:430px){.tab{padding:10px 6px;font-size:12.5px}.tl{display:none}}
 
+/* ── 두 칸 배치 · 넓은 화면에서 결과를 옆에 붙인다 ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+@media (min-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr) 430px;align-items:start}
+  /* 저장 완료 카드(300×250 광고)가 펼쳐지면 옆 칸이 화면보다 길어져 sticky 만으로는 아래쪽이 화면 밖에 남는다.
+     옆 칸이 스스로 스크롤하게 해 저장 완료 카드를 가운데로 불러올 수 있게 한다 */
+  .side{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;padding:0 3px 10px;margin:0 -3px}
+}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.card h2{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 12px;letter-spacing:.07em;
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;margin-right:6px;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);letter-spacing:0;font-size:11.5px}
+.card h2 .opt{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;letter-spacing:.02em}
+.card h2 .pvinfo{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;text-align:right}
+
 /* ── 폼 ── */
-.row{margin-top:15px}
+.row{margin-top:14px}
 .row:first-child{margin-top:0}
-.lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:7px}
 .lab .hint{font-weight:500;color:var(--muted);font-size:12px;text-align:right}
-input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--card2);
-  border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.lab .optl{font-weight:600;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--card2);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .grid2{display:flex;gap:10px;flex-wrap:wrap}
 .grid2>div{flex:1 1 160px;min-width:0}
 .seg{display:flex;gap:5px;flex-wrap:wrap}
-.seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;
-  font-size:13px;font-weight:800;padding:9px 8px;border-radius:10px;cursor:pointer;min-height:46px;transition:.15s;min-width:64px}
-.seg button:hover:not(:disabled){border-color:var(--accent)}
+.seg button{flex:1 1 0;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;
+  font-size:13.5px;font-weight:800;padding:9px 8px;border-radius:10px;cursor:pointer;min-height:46px;transition:.15s;min-width:72px}
+.seg button:hover{border-color:var(--accent)}
 .seg button.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.seg button .s{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.seg button .s{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;line-height:1.4}
 .seg button.on .s{color:var(--accent)}
-.seg.occ button{flex:1 1 22%}
-.seg.occ button .e{display:block;font-size:17px;line-height:1.2}
-.chk{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:700;cursor:pointer;padding:7px 0}
-.chk input{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto;margin:3px 0 0}
-.chk .d{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6;margin-top:1px}
+.seg.occ button{flex:1 1 22%;min-width:0}
+.seg.occ button .e{display:block;font-size:17px;line-height:1.25}
+.seg.meal button{flex:1 1 30%}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:700;cursor:pointer;padding:8px 0;margin-top:4px}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:2px 0 0}
+.chk .d{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.6;margin-top:1px}
 .unit{display:flex;gap:8px;align-items:center}
 .unit input{flex:1 1 auto}
 .unit span{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--muted)}
+.fine{font-size:12px;font-weight:600;color:var(--muted);line-height:1.65;margin:9px 0 0}
+.fine b{color:var(--fg)}
+
+.mini{border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:700;
+  padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px;transition:.15s}
+.mini:hover{border-color:var(--accent)}
+.mini.danger:hover{border-color:var(--danger);color:var(--danger)}
+.btn{flex:1 1 130px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-size:14px;font-weight:800;
+  padding:11px 12px;border-radius:12px;cursor:pointer;min-height:48px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:progress}
+.btn.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.btn.pri{color:var(--afg)}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn.pri{flex-basis:100%}
+
+.note{border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.65;margin-top:11px}
+.note b{font-weight:800}
+.note.info{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.note.good{background:var(--okbg);color:var(--ok)}
+.note.warn{background:var(--warnbg);color:var(--warn)}
 
 /* ── 결과 ── */
 .res{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card));
-  border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
-.amt{text-align:center;padding:6px 0 2px}
+  border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.amt{text-align:center;padding:4px 0 2px}
 .amt .k{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
 .amt .v{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--accent);line-height:1.15;
   font-variant-numeric:tabular-nums;margin-top:2px}
 .amt .v small{font-size:22px;font-weight:800;margin-left:1px}
+.amt .v.txt{font-size:30px}
 .amt .sub{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
 .opts{display:flex;gap:8px;margin-top:14px}
 .opts>div{flex:1 1 33%;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;
-  padding:10px 8px;text-align:center}
+  padding:10px 6px;text-align:center}
 .opts>div.pick{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}
-.opts b{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.opts b{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .opts>div.pick b{color:var(--accent)}
 .opts span{display:block;font-size:18px;font-weight:800;margin-top:2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .why{list-style:none;margin:14px 0 0;padding:0}
@@ -119,70 +241,59 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .why li:last-child{margin-bottom:0}
 .why li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--accent);font-weight:800;font-size:12px}
 .why li b{font-weight:800;color:var(--fg)}
+.why li.cap,.why li.cap b{color:var(--warn)}
 .why li.cap::before{content:"!";color:var(--warn)}
-.why li.cap{color:var(--warn)}
-.why li.cap b{color:var(--warn)}
-
-.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-.btn{flex:1 1 150px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-weight:800;font-size:15px;
-  padding:13px 14px;border-radius:12px;cursor:pointer;transition:.15s;min-height:52px;display:flex;align-items:center;justify-content:center;gap:7px;
-  text-decoration:none}
-.btn:hover:not(:disabled){border-color:var(--accent)}
-.btn:disabled{opacity:.42;cursor:not-allowed}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
-.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
-@media (prefers-color-scheme:dark){.btn.primary{color:var(--afg)}}
-.mini{border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-size:12.5px;font-weight:700;
-  padding:9px 13px;border-radius:999px;cursor:pointer;min-height:42px;transition:.15s}
-.mini:hover{border-color:var(--accent)}
-.mini.danger:hover{border-color:var(--danger);color:var(--danger)}
-
-.note{border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.65;margin-top:11px}
-.note b{font-weight:800}
-.note.info{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
-.note.good{background:var(--okbg);color:var(--ok)}
-.note.warn{background:var(--warnbg);color:var(--warn)}
-.note.bad{background:#fdecec;color:var(--danger)}
-@media (prefers-color-scheme:dark){.note.bad{background:#2c1414}}
 
 /* ── 메시지 문구 ── */
 .msg{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 12px;margin-top:9px}
+.msg:first-child{margin-top:0}
 .msg p{margin:0;font-size:13px;font-weight:600;line-height:1.75}
 .msg .mt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .msg .mt b{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.msg .mini{min-height:36px;padding:6px 12px;font-size:12.5px}
+@media (min-width:980px){
+  #msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+  #msgs .msg{margin-top:0;display:flex;flex-direction:column}
+}
 
 /* ── 봉투 ── */
-.envwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.envcol{flex:1 1 260px;min-width:0}
-.envstage{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;justify-content:center}
+.envstage{background:color-mix(in srgb,var(--muted) 14%,var(--card2));border:1px solid var(--line);border-radius:12px;
+  padding:14px;display:flex;justify-content:center;margin-top:10px}
 #envcv{width:100%;max-width:250px;height:auto;display:block;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+/* PC 옆 칸에서는 옆 칸 광고(320×50) 만큼 봉투 그림을 줄여 「이미지로 저장」 단추가 첫 화면에 남게 한다
+   (1280×900 에서 단추 아래끝 890 실측 · 화면이 길면 380px 까지) */
+@media (min-width:980px){.side #envcv{width:auto;max-width:100%;height:clamp(260px,calc(100vh - 584px),380px)}}
 
 /* ── 기록 ── */
-.tblwrap{overflow-x:auto;margin-top:12px}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}
-th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
-td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
-td.name{white-space:normal;font-weight:700;min-width:80px}
-tr.io-in td.num{color:var(--ok)}
-tr.io-out td.num{color:var(--accent)}
-.pill{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.tot{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.tot div{flex:1 1 30%;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.tot b{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-.tot span{display:block;font-size:18px;font-weight:800;margin-top:2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.empty{text-align:center;color:var(--muted);font-size:13px;font-weight:600;padding:26px 10px;line-height:1.8}
+.tot{display:flex;gap:8px;flex-wrap:wrap}
+.tot div{flex:1 1 30%;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.tot b{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.tot span{display:block;font-size:16px;font-weight:800;margin-top:1px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lglist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.lglist li{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 10px;background:var(--card2)}
+.lglist .pill{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.lglist .who{flex:1 1 auto;min-width:0}
+.lglist .who b{display:block;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lglist .who small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+.lglist .am{flex:0 0 auto;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.lglist li.io-in .am{color:var(--ok)}
+.lglist li.io-out .am{color:var(--accent)}
+.lglist .mini{min-height:38px;padding:7px 11px;font-size:12px}
+.empty{text-align:center;color:var(--muted);font-size:13px;font-weight:600;padding:22px 10px;line-height:1.8}
 
 /* ── 안내 ── */
-.use{list-style:none;margin:0;padding:0}
-.use li{position:relative;padding-left:26px;margin-bottom:13px;font-size:13.5px;font-weight:600;line-height:1.65}
-.use li:last-child{margin-bottom:0}
-.use li::before{content:"▸";position:absolute;left:4px;top:0;color:var(--accent);font-weight:800}
-.use li b{font-weight:800}
-.use li .d{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.7}
-.ref{overflow-x:auto}
-.ref table{min-width:460px}
-.ref td{white-space:normal}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding-left:32px;margin-bottom:12px;font-size:14px;font-weight:600;line-height:1.7;counter-increment:st}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.steps li b{font-weight:800}
+.steps li .d{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ref{overflow-x:auto;margin-top:11px}
+.ref table{border-collapse:collapse;width:100%;min-width:440px;font-size:13px}
+.ref th,.ref td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.ref th{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.ref td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
 details{border-top:1px solid var(--line);padding:12px 0}
 details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;padding:10px 0;margin:-10px 0}
@@ -194,25 +305,6 @@ details p b{color:var(--fg)}
 
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.8}
 footer b{color:var(--fg)}
-/* ── 하단 고정 결과 바 · 입력 카드가 길어 결과가 화면 밖에 있을 때만 뜬다 ── */
-#sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(115%);transition:transform .22s;
-  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
-  padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
-#sticky.on{transform:none}
-#sticky .in{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:10px;cursor:pointer}
-#sticky .k{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
-#sticky .k b{display:block;font-size:13px;font-weight:700;color:var(--fg);letter-spacing:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#sticky .v{flex:0 0 auto;font-size:23px;font-weight:800;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#sticky .go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#fff;padding:9px 13px;border-radius:999px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2))}
-@media (prefers-color-scheme:dark){#sticky .go{color:var(--afg)}}
-@media (max-width:380px){#sticky .go{display:none}}
-
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#241019;color:#fff;font-size:13.5px;font-weight:700;
-  padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-@media (prefers-color-scheme:dark){#toast{background:#f7ecf1;color:#25101a}}
 
 /* ══ 주의 문구 ══ */
 .nbx{border:1px solid var(--warn);border-radius:14px;background:var(--warnbg);padding:14px 15px;margin-top:14px}
@@ -228,69 +320,110 @@ footer b{color:var(--fg)}
   font-size:12px;font-weight:700;line-height:1.72;color:var(--warn)}
 .nbx .nbx-f b{font-weight:800}
 
+/* ── 모바일 하단 바 ── */
+#mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(115%);transition:transform .22s;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+#mbar.on{transform:none}
+#mbar .in{max-width:700px;margin:0 auto;display:flex;align-items:center;gap:10px}
+#mbar .k{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+#mbar .k b{display:block;font-size:13.5px;font-weight:800;color:var(--fg);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mbar .go{flex:0 0 auto;font:inherit;font-size:13px;font-weight:800;color:#fff;padding:10px 15px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));min-height:42px}
+@media (prefers-color-scheme:dark){#mbar .go{color:var(--afg)}}
+@media (min-width:980px){#mbar{display:none}}
+
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#241019;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;
+  padding:10px 16px;border-radius:14px;width:max-content;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme:dark){#toast{background:#f7ecf1;color:#25101a}}
+
 @media (max-width:430px){
   .lab{flex-direction:column;align-items:stretch;gap:2px}
   .lab .hint{text-align:left}
   .card{padding:14px}
+  .seg button{font-size:13px;min-width:0}
+  .tag{font-size:14px}
   .amt .v{font-size:38px}
   .opts{gap:6px}
-  .opts>div{padding:9px 5px}
+  .opts>div{padding:9px 4px}
   .opts span{font-size:16px}
-  .seg button{font-size:12.5px;min-width:0}
 }
+/* ══ 2026-12 판에서 더한 것 ══ */
+#shot{display:none}
+
+/* ── 올해부터 바뀌는 것 ── */
+.nw2{border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--card));padding:13px 14px;margin-top:12px}
+.nw2 h3{margin:0 0 4px;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.nw2 h3 .y{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:999px;padding:2px 9px}
+@media (prefers-color-scheme:dark){.nw2 h3 .y{color:var(--afg)}}
+.nw2 p{margin:0;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.72}
+.tnote{font-size:12px;font-weight:600;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.tnote b{color:var(--fg);font-weight:800}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- ╔══════════════════════════════════════════════════════════════╗
-     ║  광고 슬롯 · 상단 320 × 50 · 카카오 애드핏                     ║
-     ║  단위 ID: DAN-lo7l8YdzXgHjbmsw  (이 도구 전용)                 ║
-     ║  ※ 티스토리 포스팅 본문에 같은 단위를 또 넣으면                  ║
-     ║     한 화면에 두 번 노출되어 애드핏 정책 위반입니다.             ║
-     ║     본문에 광고를 넣으려면 다른 단위를 발급해 쓰세요.            ║
-     ║  · 광고를 빼려면 아래 <ins>·<script> 두 줄만 지우면 됩니다      ║
-     ║  · 주소는 반드시 https:// 로 (file:// 로 열 때 //t1... 은 깨짐) ║
-     ╚══════════════════════════════════════════════════════════════╝ -->
-<div class="ad-slot ad-top" id="ad-top">
-  <ins class="kakao_ad_area" style="display:none;"
-    data-ad-unit="DAN-lo7l8YdzXgHjbmsw"
-    data-ad-width="320"
-    data-ad-height="50"></ins>
-  <script type="text/javascript" src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<!-- ╔══════════════════════════════════════════════════════════════════════╗
+     ║  광고 자리 ① 맨 위 · 320×50 (모바일·PC 공통)                        ║
+     ║  단위 ID 는 스크립트 아래쪽 AD.units 한 곳에서 바꿉니다.               ║
+     ║  한 화면 3곳 — 모바일 ① 맨 위 ② 저장 완료 카드 ③ 하단 오버형           ║
+     ║              PC   ① 맨 위 ② 옆 칸 결과 카드 위 ③ 저장 완료 카드        ║
+     ╚══════════════════════════════════════════════════════════════════════╝ -->
+<div class="ad-slot ad-top" id="ad-top"></div>
+
+<!-- 네이버·카카오 앱 안에서 열렸을 때만 보이는 띠 (body.inapp)
+     WebView 는 파일 저장이 막혀 있어, 기록을 시작하기 전에 옮겨 가는 편이 낫다 -->
+<div class="iabar" id="iabar">
+  <div class="ia-t"><span id="iaMsg">앱 안에서 열려서 파일 저장이 안 될 수 있어요.</span>
+    <small id="iaSub">기록하기 전에 옮기면 다시 쓰지 않아도 됩니다.</small></div>
+  <button class="ia-go" id="iaGo" type="button">크롬에서 열기</button>
+  <button class="ia-x" id="iaX" type="button" aria-label="안내 닫기">✕</button>
 </div>
-<!-- ══ 광고 슬롯 끝 ══ -->
 
 <header>
   <div class="logo"><span class="ico">🧧</span><span>경조사비 계산기</span></div>
   <p class="tag"><b>축의금·조의금</b> 얼마 낼지 정해 드립니다 · 관계 · 식대 · 받은 금액으로</p>
   <div class="badges">
-    <span class="badge">⚖️ 청탁금지법 5만원 상한 자동 확인</span>
-    <span class="badge gray">입력값은 이 브라우저 밖으로 나가지 않습니다</span>
+    <span class="badge">🔒 입력값이 서버로 전송되지 않음</span>
+    <span class="badge gray">⚖️ 청탁금지법 5만원 상한 자동 확인</span>
+    <span class="badge gray">2026년 식대·설문 반영</span>
+    <span class="badge gray">결혼식 · 장례식 · 돌잔치 · 개업</span>
+    <span class="badge gray">무료 · 설치·가입 없음</span>
   </div>
 </header>
 
-<div class="tabs" id="tabs">
-  <button class="tab on" data-pane="calc" type="button">💵 얼마 낼까</button>
-  <button class="tab" data-pane="env" type="button">✉️ 봉투<span class="tl"> 쓰는 법</span></button>
-  <button class="tab" data-pane="ledger" type="button">📒 <span class="tl">주고받은 </span>기록</button>
+<div class="toolbar">
+  <button class="mini" type="button" data-ex="couple">💍 예시: 동료 결혼식 부부 동반</button>
+  <button class="mini" type="button" data-ex="funeral">🕊️ 예시: 친구 부모상</button>
+  <button class="mini" type="button" data-ex="official">⚖️ 예시: 공무원 거래처</button>
+  <button class="mini" id="btnReset" type="button">↺ 처음부터</button>
 </div>
 
-<!-- ══════════════════ 탭 1 · 계산 ══════════════════ -->
-<section id="pane-calc">
+<div class="tabs" id="tabs" role="tablist">
+  <button class="tab on" data-pane="calc" type="button" role="tab">💵 얼마 낼까</button>
+  <button class="tab" data-pane="env" type="button" role="tab">✉️ 봉투<span class="tl"> 쓰는 법</span></button>
+  <button class="tab" data-pane="ledger" type="button" role="tab">📒 <span class="tl">주고받은 </span>기록</button>
+</div>
 
-  <div class="card">
-    <h2><span>어떤 자리인가요</span><span class="n">1</span></h2>
-    <div class="seg occ" id="segOcc">
+<div class="layout">
+<main id="form">
+
+<!-- ══════════════ 탭 1 · 얼마 낼까 — 입력 ══════════════ -->
+<div data-for="calc">
+  <section class="card" id="cOcc">
+    <h2><span><span class="n">1</span>어떤 자리인가요</span></h2>
+    <div class="seg occ" data-occseg>
       <button type="button" class="on" data-v="wedding"><span class="e">💍</span>결혼식<span class="s">축의금</span></button>
       <button type="button" data-v="funeral"><span class="e">🕊️</span>장례식<span class="s">조의금</span></button>
       <button type="button" data-v="firstbd"><span class="e">🎂</span>돌잔치<span class="s">축하금</span></button>
       <button type="button" data-v="opening"><span class="e">🎊</span>개업·승진<span class="s">축하금</span></button>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2><span>상대와 어떤 사이인가요</span><span class="n">2</span></h2>
+  <section class="card" id="cRel">
+    <h2><span><span class="n">2</span>상대와 어떤 사이인가요</span></h2>
     <div class="row">
       <div class="lab"><span id="labRel">상대와의 관계</span><span class="hint">가장 가까운 것을 고르세요</span></div>
       <select id="rel"></select>
@@ -300,14 +433,14 @@ footer b{color:var(--fg)}
       <select id="whose"></select>
     </div>
     <div class="row">
-      <div class="lab"><span>상대 이름 <span style="font-weight:600;color:var(--muted)">(선택)</span></span><span class="hint">기록해 두면 다음에 받은 금액을 자동으로 찾습니다</span></div>
-      <input type="text" id="who" placeholder="예: 김철수" autocomplete="off" enterkeyhint="done">
+      <div class="lab"><span>상대 이름 <span class="optl">(선택)</span></span><span class="hint">기록해 두면 다음에 받은 금액을 자동으로 찾습니다</span></div>
+      <input type="text" id="who" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="done">
       <div id="whoHit"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2><span>참석과 식사</span><span class="n">3</span></h2>
+  <section class="card" id="cMeal">
+    <h2><span><span class="n">3</span>참석과 식사</span></h2>
     <div class="row">
       <div class="lab"><span>참석하시나요</span></div>
       <div class="seg" id="segAttend">
@@ -326,16 +459,16 @@ footer b{color:var(--fg)}
       </div>
     </div>
     <div class="row" id="rowMeal">
-      <div class="lab"><span>식사 수준</span><span class="hint" id="mealHint">1인 식대 기준</span></div>
-      <div class="seg" id="segMeal"></div>
+      <div class="lab"><span>식사 수준</span><span class="hint">1인 식대 기준</span></div>
+      <div class="seg meal" id="segMeal"></div>
       <div class="row hide" id="rowMealCustom">
         <div class="unit"><input type="number" id="mealCustom" min="0" max="50" step="1" inputmode="numeric" placeholder="1인 식대"><span>만원</span></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2><span>더 정확하게</span><span class="n">4</span></h2>
+  <section class="card" id="cMore">
+    <h2><span><span class="n">4</span>더 정확하게</span><span class="opt">선택</span></h2>
     <div class="row">
       <div class="lab"><span>예전에 이 사람에게 받은 금액</span><span class="hint">가장 확실한 기준입니다</span></div>
       <div class="unit"><input type="number" id="recv" min="0" max="1000" step="1" inputmode="numeric" placeholder="받은 적 없으면 비워 두세요"><span>만원</span></div>
@@ -345,107 +478,64 @@ footer b{color:var(--fg)}
       <span class="d">청탁금지법이 적용되면 축의금·조의금은 <b>현금 5만원</b>, 화환·조화는 10만원이 상한입니다.</span></span></label>
     <label class="chk"><input type="checkbox" id="tight"><span>학생·사회초년생이라 부담이 큽니다
       <span class="d">사회 평균선 대신 실례가 되지 않는 최소선을 기준으로 잡아 드립니다.</span></span></label>
-  </div>
+  </section>
+</div>
 
-  <div class="card res" id="resCard">
-    <h2><span id="resTitle">권장 축의금</span><span class="n" id="resRel">—</span></h2>
-    <div class="amt">
-      <div class="k" id="resKind">이 정도면 무난합니다</div>
-      <div class="v" id="resAmt">10<small>만원</small></div>
-      <div class="sub" id="resSub"></div>
+<!-- ══════════════ 탭 2 · 봉투 — 입력 ══════════════ -->
+<div data-for="env" class="hide">
+  <section class="card" id="cEnvOcc">
+    <h2><span><span class="n">1</span>어떤 자리인가요</span></h2>
+    <div class="seg occ" data-occseg>
+      <button type="button" class="on" data-v="wedding"><span class="e">💍</span>결혼식</button>
+      <button type="button" data-v="funeral"><span class="e">🕊️</span>장례식</button>
+      <button type="button" data-v="firstbd"><span class="e">🎂</span>돌잔치</button>
+      <button type="button" data-v="opening"><span class="e">🎊</span>개업·승진</button>
     </div>
-    <div class="opts" id="resOpts"></div>
-    <ul class="why" id="resWhy"></ul>
-    <div id="resNote"></div>
-    <div class="actions">
-      <button class="btn primary" id="btnSave" type="button">📒 이 금액으로 기록 남기기</button>
-      <button class="btn" id="btnEnv" type="button">✉️ 봉투 쓰는 법 보기</button>
+  </section>
+  <section class="card" id="cEnvIn">
+    <h2><span><span class="n">2</span>봉투에 쓸 내용</span></h2>
+    <div class="row">
+      <div class="lab"><span>앞면 문구</span><span class="hint">봉투에 이미 인쇄돼 있으면 안 써도 됩니다</span></div>
+      <select id="envPhrase"></select>
     </div>
-  </div>
-
-  <div class="card">
-    <h2><span>같이 보내면 좋은 메시지</span><span class="n">문구</span></h2>
-    <div id="msgs"></div>
-  </div>
-
-</section>
-
-<!-- ══════════════════ 탭 2 · 봉투 ══════════════════ -->
-<section id="pane-env" class="hide">
-  <div class="card">
-    <h2><span>봉투에 무엇을 쓸지 고르세요</span><span class="n">봉투</span></h2>
-    <div class="envwrap">
-      <div class="envcol">
-        <div class="row">
-          <div class="lab"><span>앞면 문구</span><span class="hint">봉투에 이미 인쇄돼 있으면 안 써도 됩니다</span></div>
-          <select id="envPhrase"></select>
-        </div>
-        <div class="row">
-          <div class="lab"><span>이름</span><span class="hint">뒷면 왼쪽 아래에 세로로</span></div>
-          <input type="text" id="envName" placeholder="홍길동" maxlength="14" autocomplete="off">
-        </div>
-        <div class="row">
-          <div class="lab"><span>소속 <span style="font-weight:600;color:var(--muted)">(선택)</span></span><span class="hint">이름 오른쪽에 작게</span></div>
-          <input type="text" id="envOrg" placeholder="예: 영업2팀 · 대학 동기" maxlength="18" autocomplete="off">
-        </div>
-        <div class="row">
-          <div class="lab"><span>금액 <span style="font-weight:600;color:var(--muted)">(선택)</span></span><span class="hint">요즘은 적지 않는 경우가 더 많습니다</span></div>
-          <div class="unit"><input type="number" id="envAmt" min="0" max="9990" step="1" inputmode="numeric" placeholder="비우면 안 씁니다"><span>만원</span></div>
-          <div class="note info" id="envHanja">금액을 넣으면 봉투에 쓰는 한자 표기를 보여 드립니다.</div>
-        </div>
-        <label class="chk"><input type="checkbox" id="envGroup"><span>여러 명이 함께 냅니다
-          <span class="d">이름 아래에 「외 ○명」 또는 「○○팀 일동」으로 적습니다.</span></span></label>
-      </div>
-      <div class="envcol">
-        <div class="seg" id="segSide">
-          <button type="button" class="on" data-v="front">앞면</button>
-          <button type="button" data-v="back">뒷면</button>
-        </div>
-        <div class="envstage" style="margin-top:8px"><canvas id="envcv" width="500" height="760"></canvas></div>
-        <div class="actions">
-          <a class="btn" id="envDl" download="봉투.png">🖼️ 이미지로 저장</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2><span>봉투 쓰는 법 · 헷갈리는 것만</span><span class="n">정리</span></h2>
-    <ul class="use">
-      <li><b>앞면 가운데에 문구, 뒷면 왼쪽 아래에 이름.</b>
-        <span class="d">봉투를 뒤집어 접힌 부분이 위로 오게 놓았을 때, 접힌 선 아래 빈 자리가 이름 쓰는 정위치입니다. 세로로 씁니다.</span></li>
-      <li><b>소속은 이름 오른쪽에 한 단 작게.</b>
-        <span class="d">받는 쪽이 「누구인지」 바로 알아야 하니, 동명이인이 있을 만한 자리라면 소속을 꼭 적습니다. 이름만 적으면 방명록과 대조해 정리합니다.</span></li>
-      <li><b>금액은 안 써도 됩니다.</b>
-        <span class="d">쓰는 경우에는 고쳐 쓸 수 없도록 갖은자(壹·貳·參)를 씁니다. 예) 10만원 → <b>金 壹拾萬 圓</b>. 요즘은 적지 않는 쪽이 더 흔합니다.</span></li>
-      <li><b>여러 명이 함께 낼 때는 대표 이름 + 「외 ○명」.</b>
-        <span class="d">부서 단위면 「영업2팀 일동」처럼 적고, 명단은 따로 메모해 전달하면 받는 쪽이 정리하기 편합니다.</span></li>
-      <li><b>장례식 봉투는 접는 방향이 반대입니다.</b>
-        <span class="d">경사는 복이 나가지 않게 아래 자락을 위로 덮고, 조사는 슬픔을 흘려보낸다는 뜻으로 위 자락을 아래로 덮습니다. 지키지 않아도 결례로 보는 자리는 드뭅니다.</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ══════════════════ 탭 3 · 기록 ══════════════════ -->
-<section id="pane-ledger" class="hide">
-  <div class="card">
-    <h2><span>주고받은 경조사비 기록</span><span class="n">장부</span></h2>
-    <div class="note info">가장 확실한 기준은 <b>「그 사람이 내게 냈던 금액」</b>입니다. 적어 두면 몇 년 뒤에 그대로 꺼내 쓸 수 있습니다.
-      기록은 <b>이 브라우저에만</b> 저장되고 서버로 전송되지 않습니다. 브라우저 데이터를 지우면 함께 지워지니 중요한 기록은 CSV로 내보내 두세요.</div>
     <div class="row">
       <div class="grid2">
         <div>
-          <div class="lab"><span>구분</span></div>
-          <div class="seg" id="segIo">
-            <button type="button" class="on" data-v="out">내가 냈다</button>
-            <button type="button" data-v="in">내가 받았다</button>
-          </div>
+          <div class="lab"><span>이름</span><span class="hint">뒷면 왼쪽 아래에 세로로</span></div>
+          <input type="text" id="envName" placeholder="홍길동" maxlength="14" autocomplete="off">
         </div>
         <div>
-          <div class="lab"><span>이름</span></div>
-          <input type="text" id="lgName" placeholder="예: 김철수" autocomplete="off">
+          <div class="lab"><span>소속 <span class="optl">(선택)</span></span><span class="hint">이름 오른쪽에 작게</span></div>
+          <input type="text" id="envOrg" placeholder="예: 영업2팀 · 대학 동기" maxlength="18" autocomplete="off">
         </div>
       </div>
+    </div>
+    <div class="row">
+      <div class="lab"><span>금액 <span class="optl">(선택)</span></span><span class="hint">요즘은 적지 않는 경우가 더 많습니다</span></div>
+      <div class="unit"><input type="number" id="envAmt" min="0" max="9990" step="1" inputmode="numeric" placeholder="비우면 안 씁니다"><span>만원</span></div>
+      <div class="note info" id="envHanja">금액을 넣으면 봉투에 쓰는 한자 표기를 보여 드립니다.</div>
+    </div>
+    <label class="chk"><input type="checkbox" id="envGroup"><span>여러 명이 함께 냅니다
+      <span class="d">이름 아래에 「외 ○명」 또는 「○○팀 일동」으로 적습니다.</span></span></label>
+  </section>
+</div>
+
+<!-- ══════════════ 탭 3 · 기록 — 입력 ══════════════ -->
+<div data-for="ledger" class="hide">
+  <section class="card" id="cLgIn">
+    <h2><span><span class="n">1</span>기록 추가</span></h2>
+    <div class="note info" style="margin-top:0">가장 확실한 기준은 <b>「그 사람이 내게 냈던 금액」</b>입니다. 적어 두면 몇 년 뒤에 그대로 꺼내 쓸 수 있습니다.
+      기록은 <b>이 브라우저에만</b> 저장되고 서버로 전송되지 않습니다.</div>
+    <div class="row">
+      <div class="lab"><span>구분</span></div>
+      <div class="seg" id="segIo">
+        <button type="button" class="on" data-v="out">내가 냈다</button>
+        <button type="button" data-v="in">내가 받았다</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="lab"><span>이름</span></div>
+      <input type="text" id="lgName" placeholder="예: 홍길동" autocomplete="off">
     </div>
     <div class="row">
       <div class="grid2">
@@ -470,37 +560,135 @@ footer b{color:var(--fg)}
       </div>
     </div>
     <div class="actions">
-      <button class="btn primary" id="lgAdd" type="button">＋ 기록 추가</button>
+      <button class="btn pri" id="lgAdd" type="button">＋ 기록 추가</button>
     </div>
-    <div class="tot" id="lgTot"></div>
-    <div class="tblwrap" id="lgWrap"></div>
+  </section>
+</div>
+
+</main>
+
+<aside class="side" id="side">
+  <!-- 광고 자리 ② PC 결과 카드 바로 위 320×50 · 좁은 화면에서는 숨깁니다 -->
+  <div class="ad-slot" id="ad-side"></div>
+
+  <!-- 탭 1 결과 -->
+  <section class="card res" id="resCard" data-for="calc">
+    <h2><span id="resTitle">권장 축의금</span><span class="pvinfo" id="resRel">—</span></h2>
+    <div class="amt">
+      <div class="k" id="resKind">이 정도면 무난합니다</div>
+      <div class="v" id="resAmt">10<small>만원</small></div>
+      <div class="sub" id="resSub"></div>
+    </div>
+    <div class="opts" id="resOpts"></div>
+    <ul class="why" id="resWhy"></ul>
+    <div id="resNote"></div>
     <div class="actions">
-      <button class="btn" id="lgCsv" type="button">⬇️ CSV로 내보내기</button>
+      <button class="btn pri" id="btnImg" type="button">🖼️ 그림으로 저장</button>
+      <button class="btn" id="btnCopy" type="button">글로 복사</button>
+      <button class="btn" id="btnShare" type="button">링크 보내기</button>
+      <button class="btn" id="btnSave" type="button">📒 기록 남기기</button>
+      <button class="btn" id="btnEnv" type="button">✉️ 봉투 쓰기</button>
+    </div>
+    <p class="fine">「링크 보내기」에는 고른 자리·관계·인원만 담기고 <b>적어 둔 이름은 담기지 않습니다.</b> 같이 가는 사람과 금액을 맞출 때 쓰세요.</p>
+  </section>
+
+  <!-- 탭 2 미리보기 -->
+  <section class="card hide" id="envCard" data-for="env">
+    <h2><span>봉투 미리보기</span><span class="pvinfo" id="envInfo">앞면</span></h2>
+    <div class="seg" id="segSide">
+      <button type="button" class="on" data-v="front">앞면</button>
+      <button type="button" data-v="back">뒷면</button>
+    </div>
+    <div class="envstage"><canvas id="envcv" width="500" height="760"></canvas></div>
+    <div class="actions">
+      <button class="btn pri" id="btnEnvSave" type="button">🖼️ 이미지로 저장</button>
+    </div>
+    <p class="fine">봉투에 그대로 옮겨 쓸 수 있게 <b>보고 따라 쓰는 견본</b>입니다. 인쇄해 붙이기보다 손으로 쓰는 편이 예의입니다.</p>
+  </section>
+
+  <!-- 탭 3 목록 -->
+  <section class="card hide" id="lgCard" data-for="ledger">
+    <h2><span>주고받은 기록</span><span class="pvinfo" id="lgInfo">0건</span></h2>
+    <div class="tot" id="lgTot"></div>
+    <div id="lgWrap"></div>
+    <div class="actions">
+      <button class="btn pri" id="lgCsv" type="button">⬇️ CSV로 저장</button>
       <button class="btn" id="lgClear" type="button">🗑️ 전체 지우기</button>
     </div>
-  </div>
+    <p class="fine">CSV는 엑셀·구글 시트에서 열립니다. 브라우저 데이터를 지우면 기록도 지워지니 <b>가끔 내려받아 보관</b>하세요.</p>
+  </section>
+
+  <!-- 광고 자리 ④ 저장 완료 카드 300×250 — 저장을 누른 다음에 펼쳐지고, 화면을 덮지 않습니다.
+       닫기는 카드 머리(광고에서 멀리 떨어진 곳)에 둡니다 — 광고 안 닫기 버튼은 금지 -->
+  <section class="card hide" id="doneCard">
+    <h2><span>저장했습니다</span><button class="mini" id="doneHide" type="button">닫기</button></h2>
+    <p class="dmsg" id="doneMsg"></p>
+    <ol class="dsteps" id="doneSteps"></ol>
+    <p class="dwarn hide" id="doneInapp">파일이 안 보이나요? 앱 안 브라우저는 내려받기가 막혀 있고, 기록도 이 앱 안에만 남습니다.
+      <button type="button" id="doneGo">다른 브라우저로 열기</button></p>
+    <div id="doneAd"><span class="ad-lab">광고</span><div class="ad-slot" id="ad-done"></div></div>
+  </section>
+
+</aside>
+</div>
+
+<!-- 탭 1 · 같이 보낼 메시지 — 두 칸 아래에 넓게 둔다.
+     옆 칸에 두면 옆 칸이 입력 칸만큼 길어져 sticky 가 금방 풀리고,
+     맨 아래 「더 정확하게」(청탁금지법 체크)를 누를 때 권장 금액이 화면 위로 밀려난다 -->
+<section class="card" id="msgCard" data-for="calc">
+  <h2><span>같이 보내면 좋은 메시지</span><span class="pvinfo">복사해 쓰세요</span></h2>
+  <div id="msgs"></div>
 </section>
 
-<!-- ══════════════════ 공통 안내 ══════════════════ -->
-<section class="card">
-  <h2><span>어떻게 계산하나요</span><span class="n">기준</span></h2>
-  <ul class="use">
-    <li><b>① 관계별 사회 평균선에서 출발합니다.</b>
-      <span class="d">인크루트가 2025년 5월 직장인 844명에게 물은 결과 직장 동료 결혼 축의금은 <b>10만원 61.8%</b>, 5만원 32.8%였습니다(표본오차 ±3.16%p). 조의금은 직장 동료 부모상 <b>5만원</b>이 표준선입니다.</span></li>
-    <li><b>② 참석하면 「내 밥값」이 최소선이 됩니다.</b>
-      <span class="d">참석은 혼주·상주가 내 식대를 부담한다는 뜻입니다. 식대보다 적게 내면 부르는 쪽이 손해를 보는 구조라, 이 도구는 <b>1인 식대 × 인원</b>을 넘도록 금액을 올려 잡습니다. 전국 평균 예식 식대는 뷔페 6~8만원, 서울·수도권 7~9만원, 호텔은 10만원을 넘는 곳이 많습니다.</span></li>
-    <li><b>③ 받은 적이 있으면 그 금액이 1순위입니다.</b>
+<!-- ══════════════════ 안내 ══════════════════ -->
+<section class="card" id="cHow">
+  <h2><span>어떻게 계산하나요</span></h2>
+  <ol class="steps">
+    <li><b>관계별 사회 평균선에서 출발합니다.</b>
+      <span class="d">인크루트가 2025년 5월 직장인 844명에게 물은 결과 직장 동료 결혼 축의금은 <b>10만원 61.8%</b>, 5만원 32.8%였습니다(표본오차 ±3.16%p). 2026년 5월 성인 1,500명 조사에서도 축의금 10만원이 65.3%로 가장 많았습니다. 조의금은 직장 동료 부모상 <b>5만원</b>을 기준선으로 두고, 가까운 사이일수록 올립니다.</span></li>
+    <li><b>참석하면 「내 밥값」이 최소선이 됩니다.</b>
+      <span class="d">참석은 혼주·상주가 내 식대를 부담한다는 뜻입니다. 식대보다 적게 내면 부르는 쪽이 손해를 보는 구조라, 이 도구는 <b>1인 식대 × 인원</b>을 넘도록 금액을 올려 잡습니다. 한국소비자원 가격조사로 2026년 8월 1인 식대 중간값은 <b>전국 6만원 · 서울 8만원</b>이고, 강남은 평균 8.8만원, 코스식은 평균 11.9만원입니다(2026년 2월).</span></li>
+    <li><b>받은 적이 있으면 그 금액이 1순위입니다.</b>
       <span class="d">사회 평균선보다 「그 사람이 내게 냈던 금액」이 우선입니다. 받은 금액을 넣으면 그 아래로는 내려가지 않게 잡고, 5년도 더 전이면 한 단계 올립니다.</span></li>
-    <li><b>④ 관례 단위로 맞춥니다.</b>
+    <li><b>관례 단위로 맞춥니다.</b>
       <span class="d">3·5·10·15·20·30·50만원처럼 실제로 쓰이는 단위로만 결과를 냅니다. 예로부터 홀수를 길한 수로 봐서 3·5·7만원을 썼지만, 요즘은 5와 10 단위로 굳어져 7만원은 드뭅니다. <b>4·9만원은 피하는 것이 관례</b>입니다.</span></li>
-    <li><b>⑤ 청탁금지법에 걸리면 5만원에서 멈춥니다.</b>
+    <li><b>청탁금지법에 걸리면 5만원에서 멈춥니다.</b>
       <span class="d">상대가 공직자등이고 직무 관련성이 있으면 축의금·조의금은 <b>현금 5만원</b>이 상한입니다. 계산 결과가 그보다 커도 5만원으로 낮춰 안내합니다.</span></li>
-  </ul>
+  </ol>
 </section>
 
-<section class="card">
-  <h2><span>청탁금지법 경조사비 한도</span><span class="n">법령</span></h2>
-  <div class="note warn">상대가 <b>공무원 · 공직유관단체와 공공기관 임직원 · 각급 학교 교직원과 학교법인 임직원 · 언론사 임직원</b>(그 배우자 포함)이고 <b>직무 관련성</b>이 있으면 아래 한도를 넘길 수 없습니다.</div>
+<section class="card" id="cNew">
+  <h2><span>2026년에 다시 확인한 숫자</span><span class="opt">2026년 12월 확인</span></h2>
+  <div class="nw2">
+    <h3><span class="y">축의금</span>10만원이 확실한 대세가 됐습니다</h3>
+    <p>2026년 5월 성인 1,500명 조사에서 결혼 축의금은 <b>10만원 65.3%</b>, 5만원 이하 21.9%, 15만원 이상 12%였고 평균은 9만 7,900원이었습니다. 은행 이체 533만 건을 본 분석에서도 2025년 평균 축의금은 <b>11만 7천원</b>으로 해마다 올랐습니다. 다만 실제로 보낸 금액은 5만원(42.3%)과 10만원(39.7%)이 비슷해, <b>참석하지 않거나 먼 사이면 5만원</b>도 여전히 흔합니다.</p>
+  </div>
+  <div class="nw2">
+    <h3><span class="y">식대</span>1인 식대 중간값 전국 6만원 · 서울 8만원</h3>
+    <p>한국소비자원 결혼서비스 가격조사로 <b>2026년 8월 기준 전국 중간값 6만원, 서울 8만원</b>(1년 전 7.7만원)입니다. 2026년 2월 기준 강남은 평균 8.8만원, 코스식은 11.9만원이었고, 11월 발표에서는 수도권 호텔의 하객 1인 비용이 12.1만원이었습니다. 위 「식사 수준」 단추의 금액이 이 수치입니다.</p>
+  </div>
+  <div class="nw2">
+    <h3><span class="y">조의금</span>가까운 사이면 10만원이 늘었습니다</h3>
+    <p>같은 2026년 5월 조사에서 조의금은 <b>10만원 61.8%</b>, 5만원 이하 25.7%였고, 송금 서비스에서도 조의금 10만원 송금이 5만원을 처음 넘었습니다. 이 계산기는 <b>얼굴만 아는 동료·지인은 3~5만원, 친한 친구·친척은 10만원 이상</b>으로 관계에 따라 나눠 잡습니다.</p>
+  </div>
+  <div class="nw2">
+    <h3><span class="y">그대로</span>청탁금지법 경조사비는 여전히 5만원</h3>
+    <p>시행령 [별표 1]의 축의금·조의금 <b>현금 5만원</b>, 화환·조화 10만원, 함께 보내면 합계 10만원(현금은 5만원까지)은 바뀌지 않았습니다. 2024년에 오른 것은 <b>음식물(식사) 한도 3만 → 5만원</b>뿐입니다. 법제처는 2026년 5월, 5만원을 넘는 경조사비는 「사회상규」를 이유로도 허용되지 않는다고 해석했습니다.</p>
+  </div>
+  <div class="nw2">
+    <h3><span class="y">예정</span>회사가 내는 거래처 경조사비 20만원 → 30만원</h3>
+    <p>정부의 2026년 세제개편안에 거래처 경조금을 증빙 없이 비용으로 인정하는 한도를 <b>건당 20만원에서 30만원</b>으로 올리는 안이 들어 있습니다. 시행되면 2027년 지출분부터이고, 2026년 지출분은 20만원(넘으면 전액 불인정)입니다. 개인이 내는 축의금과는 상관없는 회사 회계 기준이에요.</p>
+  </div>
+  <div class="nw2">
+    <h3><span class="y">장례식장</span>조문 화환은 유족 것입니다</h3>
+    <p>2026년 8월 공정거래위원회 장례식장 표준약관이 바뀌어 조문객이 보낸 <b>화환·조화는 유족 소유</b>이고, 장례식장이 처분하려면 유족과 미리 협의해야 합니다. 화환을 보낼 때 리본에 소속과 이름을 또렷이 적어 두면 유족이 정리하기 쉽습니다.</p>
+  </div>
+  <p class="tnote">설문은 조사 기관·대상에 따라 숫자가 다릅니다. 위 내용은 <b>2026년 12월에 확인한 공개 자료</b>이고, 세제개편안처럼 아직 시행 전인 것은 바뀔 수 있습니다.</p>
+</section>
+
+<section class="card" id="cLaw">
+  <h2><span>청탁금지법 경조사비 한도</span></h2>
+  <div class="note warn" style="margin-top:0">상대가 <b>공무원 · 공직유관단체와 공공기관 임직원 · 각급 학교 교직원과 학교법인 임직원 · 언론사 임직원</b>(그 배우자 포함)이고 <b>직무 관련성</b>이 있으면 아래 한도를 넘길 수 없습니다.</div>
   <div class="ref">
     <table>
       <thead><tr><th>구분</th><th style="text-align:right">한도</th><th>메모</th></tr></thead>
@@ -514,17 +702,34 @@ footer b{color:var(--fg)}
   <div class="note info">근거 — 「부정청탁 및 금품등 수수의 금지에 관한 법률」 제8조 제3항 제2호 및 같은 법 시행령 [별표 1]. 직무 관련성이 없으면 이 한도가 아니라 <b>1회 100만원·연 300만원</b> 기준이 적용되지만, 관련성 판단이 애매하면 5만원에 맞추는 편이 안전합니다.</div>
 </section>
 
-<section class="card">
-  <h2><span>자주 묻는 것</span><span class="n">FAQ</span></h2>
-  <details><summary>5만원 내면 실례인가요?</summary><p>자리에 따라 다릅니다. <b>참석하지 않고 마음만 전하는 경우</b>, <b>얼굴만 아는 사이</b>, <b>식대가 낮은 자리</b>라면 5만원은 지금도 표준입니다. 다만 <b>참석해서 밥까지 먹는데 5만원</b>이면, 식대가 6~9만원인 요즘 예식장 기준으로는 부르는 쪽이 손해를 봅니다. 참석한다면 식대 이상을 기준으로 잡으세요.</p></details>
+<section class="card" id="cEnvHow">
+  <h2><span>봉투 쓰는 법 · 헷갈리는 것만</span></h2>
+  <ol class="steps">
+    <li><b>앞면 가운데에 문구, 뒷면 왼쪽 아래에 이름.</b>
+      <span class="d">봉투를 뒤집어 접힌 부분이 위로 오게 놓았을 때, 접힌 선 아래 빈 자리가 이름 쓰는 정위치입니다. 세로로 씁니다.</span></li>
+    <li><b>소속은 이름 오른쪽에 한 단 작게.</b>
+      <span class="d">받는 쪽이 「누구인지」 바로 알아야 하니, 동명이인이 있을 만한 자리라면 소속을 꼭 적습니다. 이름만 적으면 방명록과 대조해 정리합니다.</span></li>
+    <li><b>금액은 안 써도 됩니다.</b>
+      <span class="d">쓰는 경우에는 고쳐 쓸 수 없도록 갖은자(壹·貳·參)를 씁니다. 예) 10만원 → <b>金 壹拾萬 圓</b>. 요즘은 적지 않는 쪽이 더 흔합니다.</span></li>
+    <li><b>여러 명이 함께 낼 때는 대표 이름 + 「외 ○명」.</b>
+      <span class="d">부서 단위면 「영업2팀 일동」처럼 적고, 명단은 따로 메모해 전달하면 받는 쪽이 정리하기 편합니다.</span></li>
+    <li><b>장례식 봉투는 접는 방향이 반대입니다.</b>
+      <span class="d">경사는 복이 나가지 않게 아래 자락을 위로 덮고, 조사는 슬픔을 흘려보낸다는 뜻으로 위 자락을 아래로 덮습니다. 지키지 않아도 결례로 보는 자리는 드뭅니다.</span></li>
+  </ol>
+</section>
+
+<section class="card" id="cFaq">
+  <h2><span>자주 묻는 것</span></h2>
+  <details><summary>5만원 내면 실례인가요?</summary><p>자리에 따라 다릅니다. <b>참석하지 않고 마음만 전하는 경우</b>, <b>얼굴만 아는 사이</b>, <b>식대가 낮은 자리</b>라면 5만원은 지금도 표준입니다. 다만 <b>참석해서 밥까지 먹는데 5만원</b>이면, 1인 식대 중간값이 전국 6만원·서울 8만원인 요즘 예식장 기준으로는 부르는 쪽이 손해를 봅니다. 참석한다면 식대 이상을 기준으로 잡으세요.</p></details>
   <details><summary>부부가 같이 가면 얼마 내야 하나요?</summary><p>혼자 갈 때의 금액에 <b>동반한 사람 몫의 식대를 더한다</b>고 보면 됩니다. 일반 예식장(1인 6만원 안팎)에 부부가 함께 가면 통상 15만원, 호텔 예식이면 20만원 이상이 무난합니다. 아이를 데려가면 인원에 포함해 계산하세요. 위에서 인원을 2명·3명으로 바꾸면 반영됩니다.</p></details>
-  <details><summary>참석을 못 할 때는요?</summary><p><b>결혼식·돌잔치</b>는 참석할 때보다 한 단계 낮은 금액이 관례입니다. 밥값이 빠지기 때문입니다. 직장 동료·보통 친구라면 5만원, 절친이라면 10만원 선이 흔합니다. 다만 <b>가족·가까운 친척은 참석 여부와 관계없이</b> 원래 금액을 그대로 내고, <b>장례식은 조문을 못 해도 금액을 낮추지 않는</b> 것이 관례입니다. 계좌로 보낼 때는 축하·위로 메시지를 함께 보내는 것이 예의입니다 — 위 「같이 보내면 좋은 메시지」에 문구가 있습니다.</p></details>
+  <details><summary>참석을 못 할 때는요?</summary><p><b>결혼식·돌잔치</b>는 참석할 때보다 한 단계 낮은 금액이 관례입니다. 밥값이 빠지기 때문입니다. 직장 동료·보통 친구라면 5만원, 절친이라면 10만원 선이 흔합니다. 다만 <b>가족·가까운 친척은 참석 여부와 관계없이</b> 원래 금액을 그대로 내고, <b>장례식은 조문을 못 해도 금액을 낮추지 않는</b> 것이 관례입니다. 계좌로 보낼 때는 축하·위로 메시지를 함께 보내는 것이 예의입니다 — 「같이 보내면 좋은 메시지」에 문구가 있습니다.</p></details>
   <details><summary>홀수로 내야 한다는 말이 맞나요?</summary><p>예로부터 홀수를 <b>양(陽)의 수</b>로 보아 길하다고 여겨 3·5·7만원을 썼습니다. 다만 지금은 <b>5·10·15·20·30만원</b>처럼 5와 10 단위로 굳어져 짝수라고 문제되지 않고, 7만원은 오히려 드뭅니다. 실제로 피하는 것은 <b>4만원(死)과 9만원</b> 정도입니다. 이 계산기는 실제로 쓰이는 단위로만 결과를 냅니다.</p></details>
   <details><summary>상대가 공무원이면 왜 5만원인가요?</summary><p>청탁금지법(김영란법)에서 <b>공직자등이 직무와 관련해 받을 수 있는 경조사비를 현금 5만원</b>으로 정해 두었기 때문입니다. 학교 교직원과 언론사 임직원도 포함되고, 배우자가 받아도 같습니다. 5만원을 넘기면 <b>받은 쪽이 곤란해집니다.</b> 화환·조화는 10만원까지이고, 현금과 함께 보낼 때는 합해서 10만원 이내이면서 현금은 5만원을 넘지 않아야 합니다.</p></details>
   <details><summary>회사에서 받는 경조사비는 세금을 내나요?</summary><p>근로자가 회사에서 받는 경조금은 <b>사회통념상 타당한 범위</b> 안이라면 근로소득으로 보지 않습니다. 회사 입장에서는 임직원 경조사비는 복리후생비로, 거래처 경조사비는 기업업무추진비(옛 접대비)로 처리하며 <b>건당 20만원까지는 적격증빙 없이도</b> 비용으로 인정됩니다. 금액이 크거나 사정이 특수하면 세무 대리인에게 확인하세요.</p></details>
   <details><summary>결혼식에 들어온 축의금은 누구 돈인가요?</summary><p>판례와 국세청 해석은 축의금을 <b>기본적으로 혼주(부모)에게 귀속</b>되는 것으로 봅니다. 신랑·신부의 친구나 직장 동료처럼 <b>본인과 직접 친분이 있는 하객</b>이 낸 것만 본인 돈으로 인정됩니다. 부모 하객이 낸 축의금으로 신혼집 잔금을 치르면 <b>부모에게서 현금을 증여받은 것</b>으로 보아 증여세가 나올 수 있습니다. 그래서 <b>방명록과 하객 명부를 보관</b>해 두는 것이 중요합니다. 사회통념상 인정되는 범위의 축의금 자체에는 증여세를 매기지 않습니다.</p></details>
   <details><summary>돌잔치·개업식은 얼마가 적당한가요?</summary><p>결혼식보다 한 단계 낮게 봅니다. <b>돌잔치</b>는 참석 시 5만원, 가까운 친척이면 10~20만원이 흔하고, 요즘은 현금 대신 아이 옷·장난감·돌반지를 주기도 합니다. <b>개업·승진</b>은 5만원 안팎이거나 화분(3~10만원)을 보냅니다. 개업 화분은 이름표에 소속을 적어 두면 가게 입장에서 기억에 남습니다.</p></details>
   <details><summary>계좌로 보낼 때 무엇을 조심해야 하나요?</summary><p>받는 사람이 <b>누가 보냈는지 알 수 있게</b> 보내는 사람 이름을 확인하세요. 회사 계좌나 가족 명의 계좌로 보내면 정리하는 쪽이 애를 먹습니다. 이체 후에는 <b>메시지를 따로 보내는 것</b>이 예의입니다. 부고에 붙어 온 링크나 낯선 계좌번호는 <b>부고 사칭 문자</b>일 수 있으니, 금액이 크면 상주에게 직접 확인하고 보내세요.</p></details>
+  <details><summary>네이버·카카오톡 앱 안에서는 왜 저장이 안 되나요?</summary><p>앱 안에서 열리는 화면은 앱이 빌려 쓰는 간이 브라우저라 <b>파일 내려받기 기능이 없습니다.</b> 금액 계산은 그대로 되지만 결과 그림·봉투 이미지·CSV는 저장되지 않을 수 있고, 「주고받은 기록」도 그 앱 안에만 남아 크롬·사파리에서는 보이지 않습니다. 화면 위쪽의 <b>「크롬에서 열기」(아이폰은 주소 복사 후 사파리)</b>로 옮겨 쓰세요.</p></details>
 </section>
 
 <!-- ══ 주의 문구 ══ -->
@@ -541,43 +746,193 @@ footer b{color:var(--fg)}
 </div>
 
 <footer>
-  <p><b>경조사비 계산기</b> · 입력값과 기록은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다<br>설치 없음 · 회원가입 없음 · 광고 외 외부 통신 없음</p>
+  <b>경조사비 계산기</b> · 축의금 · 조의금 · 돌잔치 · 개업 축하금 · 봉투 쓰는 법 · 주고받은 기록<br>
+  함께 보면 좋은 도구: <a href="https://hwj-hub.github.io/wedding_script/" target="_blank" rel="noopener">결혼식 대본 만들기</a> · <a href="https://hwj-hub.github.io/bugo_message/" target="_blank" rel="noopener">부고 문자 만들기</a> · <a href="https://hwj-hub.github.io/dol_party/" target="_blank" rel="noopener">돌잔치 진행 도우미</a> · <a href="https://hwj-hub.github.io/toast_speech/" target="_blank" rel="noopener">건배사 추천</a> · <a href="https://hwj-hub.github.io/chilsun_party/" target="_blank" rel="noopener">칠순·팔순 잔치 도우미</a><br>
+  근거: 청탁금지법 제8조 제3항 제2호·시행령 [별표 1] · 인크루트 직장인 설문(2025년 5월) · 성인 1,500명 경조사비 설문(2026년 5월) · 한국소비자원 결혼서비스 가격조사(2026년 2·8·11월 발표) · 공정거래위원회 장례식장 표준약관(2026년 8월) (2026년 12월 확인)<br>
+  입력값과 기록은 어디에도 전송되지 않으며, 페이지를 연 뒤에는 인터넷 없이도 동작합니다 · 외부 라이브러리 없음
 </footer>
-
 </div>
 
-<div id="sticky"><div class="in" id="stickyIn">
-  <span class="k"><span id="stTitle">권장 축의금</span><b id="stKind">같은 팀 동료 · 참석 1명</b></span>
-  <span class="v" id="stAmt">10만원</span>
-  <span class="go">결과 보기</span>
-</div></div>
-<div id="toast"></div>
+<!-- 앱 안(네이버·카카오톡 등)에서 열렸을 때 띄우는 창.
+     WebView 는 파일 내려받기를 못 하고, 기록도 그 앱 안에만 남는다 -->
+<div class="iamodal" id="iaModal" role="dialog" aria-modal="true" aria-labelledby="iaTitle">
+  <div class="iasheet">
+    <div class="iaic">📱</div>
+    <h2 id="iaTitle">앱 안에서는 파일이 저장되지 않습니다</h2>
+    <p class="iap" id="iaDesc"></p>
+    <ol class="iasteps" id="iaSteps"></ol>
+    <button class="iabtn" id="iaGo2" type="button">크롬에서 열기</button>
+    <p class="iafine"><button type="button" id="iaStay">저장은 안 해도 돼요 · 계산만 볼게요</button></p>
+  </div>
+</div>
+
+<!-- 광고 자리 ⑤ 하단 오버형 320×50(모바일) — 읽는 구간에서만 올라오고, 입력 중·창이 열렸을 때는
+     내려가 있습니다. 바 높이만큼 본문 아래 여백을 늘려 아무것도 가리지 않습니다 -->
+<div id="anchor"><span class="amk">광고</span><div class="ad-slot" id="ad-anchor"></div>
+  <button class="axl" id="anchorX" type="button" aria-label="광고 닫기">✕</button></div>
+
+<div id="mbar"><div class="in"><div class="k"><span id="mbarK">권장 축의금</span><b id="mbarTxt">10만원</b></div><button class="go" id="mbarGo" type="button">결과 보기 ↓</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="shot"></canvas>
 <script>
 "use strict";
-/* ══════════════════════════════════════════════════════════════════════
+/* ════════════════════════════════════════════════════════════
    경조사비 계산기 — 라이브러리 없이 순수 JS
    ① 관계별 사회 평균선(설문·관례)에서 출발
    ② 참석하면 「1인 식대 × 인원」을 최소선으로 올려 잡는다
    ③ 예전에 받은 금액이 있으면 그것이 1순위
-   ④ 실제로 쓰이는 금액 단위(3·5·10·15·20·30·50…)로 스냅
+   ④ 실제로 쓰이는 금액 단위(3·5·10·15·20·30·50…)로 맞춘다
    ⑤ 청탁금지법 대상이면 현금 5만원에서 자른다
-   ══════════════════════════════════════════════════════════════════════ */
-
-const $ = s => document.querySelector(s);
-const $$ = s => Array.from(document.querySelectorAll(s));
+   기본 — 짧은 도우미 · 상태 · 링크
+   ════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const qsa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
 let toastT = 0;
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600);
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600);
 }
-function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+/* ══ 상태 ══ */
+const DEF = { occ:'wedding', rel:'peer', whose:'parent', attend:'yes', guests:1,
+              mealIdx:0, mealCustom:7, recv:0, oldRecv:false, official:false, tight:false };
+const S = Object.assign({}, DEF);
+let PANE = 'calc';
+
+/* ── 세그먼트 버튼 공통 ── */
+function bindSeg(host, fn){
+  host.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b || b.disabled) return;
+    host.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    fn(b.dataset.v, b);
+  });
+}
+function markSeg(host, v){
+  host.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === String(v)));
+}
+
+/* ── 관계 select 채우기 ── */
+function fillRel(){
+  const sel = $('rel'); sel.innerHTML = '';
+  let cur = '', og = null;
+  for(const r of RELS){
+    if(r.g !== cur){ cur = r.g; og = document.createElement('optgroup'); og.label = cur; sel.appendChild(og); }
+    const o = document.createElement('option');
+    o.value = r.id; o.textContent = r.l; og.appendChild(o);
+  }
+  sel.value = S.rel;
+}
+function fillWhose(){
+  const sel = $('whose'); sel.innerHTML = '';
+  for(const w of WHOSE){
+    const o = document.createElement('option');
+    o.value = w.id; o.textContent = w.l + (w.s ? '  (' + w.s + ')' : '');
+    sel.appendChild(o);
+  }
+  sel.value = S.whose;
+}
+/* ── 식대 세그먼트 다시 그리기 ── */
+function fillMeal(){
+  const occ = OCC[S.occ], host = $('segMeal');
+  host.innerHTML = occ.meals.map((m,i) =>
+    '<button type="button" class="' + (i === S.mealIdx ? 'on' : '') + '" data-v="' + i + '">' +
+    esc(m.l) + (m.s ? '<span class="s">' + esc(m.s) + '</span>' : '') + '</button>').join('');
+  $('rowMealCustom').classList.toggle('hide', occ.meals[S.mealIdx].v !== -1);
+}
+function mealCost(){
+  const m = OCC[S.occ].meals[S.mealIdx];
+  if(!m) return 0;
+  if(m.v === -1){ const v = parseFloat($('mealCustom').value); return isFinite(v) && v >= 0 ? v : 0; }
+  return m.v;
+}
+
+/* ── 고른 것을 기억하기 ── 다음에 열어도 같은 자리에서 시작한다(기록 장부와는 따로 둔다) */
+const KEY = 'gift_money.v2';
+const FIELDS = Object.keys(DEF);
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 사생활 보호 모드 */ }
+}
+function okVal(k, v) {
+  if (typeof v !== typeof DEF[k]) return false;
+  if (k === 'occ') return !!OCC[v];
+  if (k === 'rel') return RELS.some(r => r.id === v);
+  if (k === 'whose') return WHOSE.some(w => w.id === v);
+  if (k === 'attend') return ['yes', 'no', 'wreath'].indexOf(v) >= 0;
+  if (k === 'guests') return v >= 1 && v <= 4 && v === Math.floor(v);
+  if (k === 'mealIdx') return v >= 0 && v === Math.floor(v);
+  if (k === 'mealCustom') return v >= 0 && v <= 50;
+  if (k === 'recv') return v >= 0 && v <= 1000;
+  return true;
+}
+function apply(o) {
+  let got = false;
+  FIELDS.forEach(k => { if (o[k] !== undefined && okVal(k, o[k])) { S[k] = o[k]; got = true; } });
+  if (S.mealIdx >= OCC[S.occ].meals.length) S.mealIdx = 0;
+  return got;
+}
+function restore() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
+  if (o && typeof o === 'object') apply(o);
+}
+
+/* ── 링크 ── 서버가 없으니 고른 것을 주소 # 뒤에 담아 보낸다 (이름은 담지 않는다) */
+const HKEY = { occ: 'o', rel: 'r', whose: 'w', attend: 'a', guests: 'g', mealIdx: 'm', mealCustom: 'mc', recv: 'rv', oldRecv: 'od', official: 'of', tight: 't' };
+function used(k) {
+  if (k === 'whose') return S.occ === 'funeral';
+  if (k === 'guests' || k === 'mealIdx') return S.attend === 'yes';
+  if (k === 'mealCustom') return S.attend === 'yes' && OCC[S.occ].meals[S.mealIdx].v === -1;
+  if (k === 'oldRecv') return S.recv > 0;
+  return true;
+}
+function toHash() {
+  const p = [];
+  FIELDS.forEach(k => {
+    if (!used(k)) return;
+    const v = S[k];
+    if (typeof v === 'boolean') { if (v) p.push(HKEY[k] + '=1'); }
+    else if (v !== '' && !(k === 'recv' && !v)) p.push(HKEY[k] + '=' + encodeURIComponent(v));
+  });
+  return p.join('&');
+}
+function fromHash() {
+  const h = location.hash.replace(/^#/, '');
+  if (!h) return false;
+  const q = {};
+  h.split('&').forEach(x => { const i = x.indexOf('='); if (i > 0) { try { q[x.slice(0, i)] = decodeURIComponent(x.slice(i + 1)); } catch (e) { /* 깨진 글자 */ } } });
+  const o = {};
+  FIELDS.forEach(k => {
+    const raw = q[HKEY[k]];
+    if (raw === undefined) return;
+    if (typeof DEF[k] === 'boolean') o[k] = raw === '1';
+    else if (typeof DEF[k] === 'number') { const n = parseFloat(raw); if (isFinite(n)) o[k] = n; }
+    else o[k] = String(raw).slice(0, 12);
+  });
+  /* 링크에 없는 칸은 처음 값으로 — 받은 사람 브라우저에 남아 있던 값이 섞이지 않게 */
+  const base = Object.assign({}, DEF);
+  Object.assign(S, base);
+  return apply(o);
+}
+function shareUrl() { return location.origin + location.pathname + '#' + toHash(); }
+
+/* 하단 오버형 광고를 내려 두는 카드 — 고르는 칸·결과·저장 완료 카드가 하나라도 보이면 띄우지 않는다 */
+function workCards() {
+  return qsa('#form section.card').concat([$(OUT[PANE]), $('doneCard')]);
+}
 
 /* ══ 자리(경조사 종류) ══ */
 const OCC = {
   wedding:{ label:'결혼식', term:'축의금', ico:'💍', key:'w', min:5,
-    meals:[ {v:7, l:'모르겠어요', s:'전국 평균'}, {v:6, l:'일반 예식장', s:'뷔페 6만'},
-            {v:9, l:'고급 웨딩홀', s:'서울·강남 9만'}, {v:13, l:'호텔·코스', s:'13만'},
+    /* 식대 — 한국소비자원 참가격 결혼서비스 가격조사: 2026년 8월 전국 중간값 6만·서울 8만,
+       2026년 2월 강남 평균 8.8만·코스식 11.9만, 2026년 11월 발표 수도권 호텔 하객 1인 12.1만 */
+    meals:[ {v:6, l:'모르겠어요', s:'전국 중간 6만'}, {v:6, l:'일반 예식장', s:'뷔페 6만'},
+            {v:9, l:'고급 웨딩홀', s:'서울·강남 8~9만'}, {v:12, l:'호텔·코스', s:'12만'},
             {v:4, l:'스몰웨딩', s:'야외·하우스'}, {v:-1, l:'직접 입력', s:''} ] },
   funeral:{ label:'장례식', term:'조의금', ico:'🕊️', key:'f', min:3,
     meals:[ {v:3, l:'모르겠어요', s:'평균 3만'}, {v:3, l:'식사하고 옴', s:'육개장 등'},
@@ -636,54 +991,6 @@ function snapDown(v, min){
 function stepUp(v){ const i = GRID.indexOf(v); return (i >= 0 && i < GRID.length-1) ? GRID[i+1] : v; }
 function stepDown(v, min){ const i = GRID.indexOf(v); return (i > 0) ? Math.max(GRID[i-1], min) : min; }
 
-/* ══ 상태 ══ */
-const S = { occ:'wedding', rel:'peer', whose:'parent', attend:'yes', guests:1,
-            mealIdx:0, mealCustom:7, recv:0, oldRecv:false, official:false, tight:false };
-
-/* ── 세그먼트 버튼 공통 ── */
-function bindSeg(sel, fn){
-  const host = $(sel);
-  host.addEventListener('click', e => {
-    const b = e.target.closest('button'); if(!b || b.disabled) return;
-    host.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    fn(b.dataset.v, b);
-  });
-}
-
-/* ── 관계 select 채우기 ── */
-function fillRel(){
-  const sel = $('#rel'); sel.innerHTML = '';
-  let cur = '', og = null;
-  for(const r of RELS){
-    if(r.g !== cur){ cur = r.g; og = document.createElement('optgroup'); og.label = cur; sel.appendChild(og); }
-    const o = document.createElement('option');
-    o.value = r.id; o.textContent = r.l; og.appendChild(o);
-  }
-  sel.value = S.rel;
-}
-function fillWhose(){
-  const sel = $('#whose'); sel.innerHTML = '';
-  for(const w of WHOSE){
-    const o = document.createElement('option');
-    o.value = w.id; o.textContent = w.l + (w.s ? '  (' + w.s + ')' : '');
-    sel.appendChild(o);
-  }
-  sel.value = S.whose;
-}
-/* ── 식대 세그먼트 다시 그리기 ── */
-function fillMeal(){
-  const occ = OCC[S.occ], host = $('#segMeal');
-  host.innerHTML = occ.meals.map((m,i) =>
-    '<button type="button" class="' + (i === S.mealIdx ? 'on' : '') + '" data-v="' + i + '">' +
-    esc(m.l) + (m.s ? '<span class="s">' + esc(m.s) + '</span>' : '') + '</button>').join('');
-  $('#rowMealCustom').classList.toggle('hide', occ.meals[S.mealIdx].v !== -1);
-}
-function mealCost(){
-  const m = OCC[S.occ].meals[S.mealIdx];
-  if(!m) return 0;
-  if(m.v === -1){ const v = parseFloat($('#mealCustom').value); return isFinite(v) && v >= 0 ? v : 0; }
-  return m.v;
-}
 
 /* ══════════════════ 핵심 계산 ══════════════════ */
 function compute(){
@@ -779,54 +1086,52 @@ function compute(){
 }
 
 /* ══════════════════ 결과 그리기 ══════════════════ */
+function relName(){ return (RELS.find(r => r.id === S.rel) || RELS[0]).l.split(' — ')[0]; }
 function render(){
   const occ = OCC[S.occ];
-  const rel = RELS.find(r => r.id === S.rel) || RELS[0];
   const r = compute();
 
-  $('#resTitle').textContent = '권장 ' + occ.term;
-  $('#resRel').textContent = rel.l.split(' — ')[0];
+  $('resTitle').textContent = '권장 ' + occ.term;
+  $('resRel').textContent = relName();
 
   if(r.wreath){
-    $('#resKind').textContent = '현금 대신';
-    $('#resAmt').innerHTML = '화환·조화';
-    $('#resAmt').style.fontSize = '30px';
-    $('#resSub').textContent = '8~12만원선 · 리본에 소속과 이름을 적습니다';
-    $('#resOpts').innerHTML = '';
-    $('#resWhy').innerHTML = r.why.map(w => '<li>' + w + '</li>').join('');
-    $('#resNote').innerHTML = r.official
+    $('resKind').textContent = '현금 대신';
+    $('resAmt').textContent = '화환·조화';
+    $('resAmt').classList.add('txt');
+    $('resSub').textContent = '8~12만원선 · 리본에 소속과 이름을 적습니다';
+    $('resOpts').innerHTML = '';
+    $('resWhy').innerHTML = r.why.map(w => '<li>' + w + '</li>').join('');
+    $('resNote').innerHTML = r.official
       ? '<div class="note warn"><b>청탁금지법</b> — 화환·조화는 10만원까지입니다. 현금을 함께 보낸다면 합해서 10만원 이내이면서 현금은 5만원을 넘길 수 없습니다.</div>'
       : '';
-    $('#stTitle').textContent = occ.term + ' 대신';
-    $('#stKind').textContent = rel.l.split(' — ')[0] + ' · 화환·조화만';
-    $('#stAmt').textContent = '8~12만원';
-    syncSticky();
     renderMsgs();
+    mbarText();
+    afterRender();
     return;
   }
 
-  $('#resAmt').style.fontSize = '';
-  $('#resKind').textContent = r.capped ? '청탁금지법 상한' : (r.tightened ? '부담을 줄인 최소선' : '이 정도면 무난합니다');
-  $('#resAmt').innerHTML = r.amt + '<small>만원</small>';
+  $('resAmt').classList.remove('txt');
+  $('resKind').textContent = r.capped ? '청탁금지법 상한' : (r.tightened ? '부담을 줄인 최소선' : '이 정도면 무난합니다');
+  $('resAmt').innerHTML = r.amt + '<small>만원</small>';
 
   const sub = [];
   if(r.mealTotal > 0) sub.push('식대 ' + Math.round(r.mealTotal) + '만원');
   sub.push(S.attend === 'yes' ? '참석 ' + S.guests + '명' : '불참');
-  $('#resSub').textContent = sub.join(' · ');
+  $('resSub').textContent = sub.join(' · ');
 
   if(r.capped){
-    $('#resOpts').innerHTML = '<div class="pick" style="flex:1 1 100%"><b>현금 상한</b><span>5만원</span></div>';
+    $('resOpts').innerHTML = '<div class="pick" style="flex:1 1 100%"><b>현금 상한</b><span>5만원</span></div>';
   } else {
     const cells = [
       {b:'적게 내도 되는 선', v:r.lo},
       {b:'권장', v:r.amt, pick:true},
       {b:'더 챙기고 싶다면', v:r.hi},
     ];
-    $('#resOpts').innerHTML = cells.filter(c => c.pick || c.v !== r.amt)
+    $('resOpts').innerHTML = cells.filter(c => c.pick || c.v !== r.amt)
       .map(c => '<div class="' + (c.pick ? 'pick' : '') + '"><b>' + c.b + '</b><span>' + c.v + '만원</span></div>').join('');
   }
 
-  $('#resWhy').innerHTML = r.why.map(w => w === 'CAP'
+  $('resWhy').innerHTML = r.why.map(w => w === 'CAP'
     ? '<li class="cap"><b>청탁금지법</b>에 걸려 현금 <b>5만원</b>에서 멈췄습니다 — 더 내면 받는 쪽이 곤란해집니다</li>'
     : '<li>' + w + '</li>').join('');
 
@@ -838,29 +1143,19 @@ function render(){
   } else if(S.occ === 'wedding' && r.amt >= 100){
     note = '<div class="note info">금액이 큰 자리입니다. 현금 대신 <b>목돈을 보태거나 혼수·예단으로 대신하는 경우</b>도 많으니 집안의 방식을 먼저 확인하세요.</div>';
   }
-  $('#resNote').innerHTML = note;
-
-  $('#stTitle').textContent = '권장 ' + occ.term;
-  $('#stKind').textContent = rel.l.split(' — ')[0] + ' · ' + sub.join(' · ');
-  $('#stAmt').textContent = r.amt + '만원';
-  syncSticky();
+  $('resNote').innerHTML = note;
 
   renderMsgs();
+  mbarText();
+  afterRender();
 }
-
-/* 결과 카드가 화면 아래에 있을 때만 고정 바를 띄운다.
-   ※ requestAnimationFrame 으로 미루면 탭이 가려진 동안 콜백이 멈춰
-      다시 돌아왔을 때 상태가 어긋난다. 읽는 값이 하나뿐이라 그냥 바로 잰다. */
-function syncSticky(){
-  const calcOn = !$('#pane-calc').classList.contains('hide');
-  const box = $('#resCard').getBoundingClientRect();
-  $('#sticky').classList.toggle('on', calcOn && box.top > window.innerHeight - 40);
+/* 고른 것을 기억하고, 링크로 열었다가 바꾸기 시작하면 주소의 # 를 지운다(새로 고쳐도 바꾼 값이 남게) */
+let hashLive = false;
+function afterRender() {
+  store();
+  if (hashLive) return;
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ } }
 }
-addEventListener('scroll', syncSticky, {passive:true});
-addEventListener('resize', syncSticky);
-$('#stickyIn').addEventListener('click', () => {
-  $('#resCard').scrollIntoView({behavior:'smooth', block:'center'});
-});
 
 /* ══ 같이 보낼 메시지 문구 ══ */
 const MSGS = {
@@ -885,100 +1180,25 @@ const MSGS = {
 };
 function renderMsgs(){
   const list = MSGS[S.occ] || [];
-  $('#msgs').innerHTML = list.map((x, i) =>
+  $('msgs').innerHTML = list.map((x, i) =>
     '<div class="msg"><div class="mt"><b>' + esc(x.t) + '</b>' +
     '<button class="mini" type="button" data-copy="' + i + '">복사</button></div>' +
     '<p>' + esc(x.m) + '</p></div>').join('');
 }
-$('#msgs').addEventListener('click', async e => {
-  const b = e.target.closest('[data-copy]'); if(!b) return;
-  const txt = (MSGS[S.occ] || [])[+b.dataset.copy]?.m; if(!txt) return;
-  try{ await navigator.clipboard.writeText(txt); toast('문구를 복사했습니다'); }
-  catch(_){
-    const ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); toast('문구를 복사했습니다'); }
-    catch(__){ toast('복사가 안 됩니다 — 길게 눌러 직접 선택하세요'); }
-    ta.remove();
-  }
-});
-
-/* ══════════════════ 입력 연결 ══════════════════ */
-bindSeg('#segOcc', v => {
-  S.occ = v;
-  document.documentElement.dataset.occ = v;
-  S.mealIdx = 0;
-  $('#rowWhose').classList.toggle('hide', v !== 'funeral');
-  $('#labRel').textContent = (v === 'funeral') ? '상주와의 관계' : '상대와의 관계';
-  $('#lgOcc').value = v;
-  fillMeal(); fillEnvPhrase(); drawEnv(); render();
-});
-$('#rel').addEventListener('change', e => { S.rel = e.target.value; render(); });
-$('#whose').addEventListener('change', e => { S.whose = e.target.value; render(); });
-bindSeg('#segAttend', v => {
-  S.attend = v;
-  const off = (v !== 'yes');
-  $('#rowGuests').classList.toggle('hide', off);
-  $('#rowMeal').classList.toggle('hide', off);
-  render();
-});
-bindSeg('#segGuests', v => { S.guests = +v; render(); });
-$('#segMeal').addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
-  S.mealIdx = +b.dataset.v;
-  $('#segMeal').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  const custom = OCC[S.occ].meals[S.mealIdx].v === -1;
-  $('#rowMealCustom').classList.toggle('hide', !custom);
-  if(custom) setTimeout(()=>$('#mealCustom').focus(), 30);
-  render();
-});
-$('#mealCustom').addEventListener('input', render);
-$('#recv').addEventListener('input', e => {
-  const v = parseFloat(e.target.value);
-  S.recv = isFinite(v) && v > 0 ? v : 0;
-  $('#rowOld').classList.toggle('hide', S.recv <= 0);
-  render();
-});
-$('#oldRecv').addEventListener('change', e => { S.oldRecv = e.target.checked; render(); });
-$('#official').addEventListener('change', e => { S.official = e.target.checked; render(); });
-$('#tight').addEventListener('change', e => { S.tight = e.target.checked; render(); });
-
-/* 이름을 넣으면 기록에서 받은 금액을 찾아 준다 */
-$('#who').addEventListener('input', () => {
-  const name = $('#who').value.trim();
-  const box = $('#whoHit');
-  if(!name){ box.innerHTML = ''; return; }
-  const hit = LG.filter(x => x.io === 'in' && x.name === name).sort((a,b) => (b.date||'').localeCompare(a.date||''))[0];
-  if(hit){
-    box.innerHTML = '<div class="note good"><b>' + esc(name) + '</b> 님에게 ' + (hit.date ? esc(hit.date) + '에 ' : '') +
-      '<b>' + hit.amt + '만원</b>을 받은 기록이 있습니다. <button class="mini" type="button" id="useHit" style="margin-left:6px">불러오기</button></div>';
-    $('#useHit').onclick = () => {
-      $('#recv').value = hit.amt; S.recv = hit.amt;
-      $('#rowOld').classList.remove('hide'); render(); toast('받은 금액을 채웠습니다');
-    };
-  } else box.innerHTML = '';
-});
-
-/* ══════════════════ 탭 전환 ══════════════════ */
-$('#tabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab'); if(!b) return;
-  $$('#tabs .tab').forEach(x => x.classList.toggle('on', x === b));
-  for(const p of ['calc','env','ledger']) $('#pane-' + p).classList.toggle('hide', p !== b.dataset.pane);
-  if(b.dataset.pane === 'env') drawEnv();
-  if(b.dataset.pane === 'ledger') renderLedger();
-  window.scrollTo({top:0, behavior:'smooth'});
-  syncSticky();
-});
-function goTab(name){
-  const b = $$('#tabs .tab').find(x => x.dataset.pane === name);
-  if(b) b.click();
+function copyText(text, done) {
+  const fail = () => fallbackCopy(text, done);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fail); return; }
+  } catch (e) { /* 아래로 */ }
+  fail();
 }
-$('#btnEnv').addEventListener('click', () => {
-  const r = compute();
-  if(!r.wreath && r.amt) $('#envAmt').value = r.amt;
-  goTab('env'); drawEnv();
-});
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  try { document.execCommand('copy'); done(); } catch (e) { toast('길게 눌러 직접 복사해 주세요.', 4200); }
+  t.remove();
+}
 
 /* ══════════════════ 봉투 ══════════════════ */
 const PHRASES = {
@@ -989,7 +1209,7 @@ const PHRASES = {
 };
 let envSide = 'front';
 function fillEnvPhrase(){
-  const sel = $('#envPhrase'), list = PHRASES[S.occ] || PHRASES.wedding;
+  const sel = $('envPhrase'), list = PHRASES[S.occ] || PHRASES.wedding;
   sel.innerHTML = list.map((p, i) =>
     '<option value="' + i + '">' + esc(p[0]) + (p[1] ? '  (' + esc(p[1]) + ')' : '') + '</option>').join('');
   sel.value = '0';
@@ -1006,8 +1226,9 @@ function hanjaMan(man){
   if(o) s += HJ[o];
   return '金 ' + s + '萬 圓';
 }
+function currentPhrase(){ return (PHRASES[S.occ] || PHRASES.wedding)[+$('envPhrase').value] || ['祝結婚','축결혼']; }
 function drawEnv(){
-  const cv = $('#envcv'), ctx = cv.getContext('2d');
+  const cv = $('envcv'), ctx = cv.getContext('2d');
   const W = cv.width, H = cv.height;
   const funeral = S.occ === 'funeral';
   const ink = funeral ? '#1c1c1c' : '#17161a';
@@ -1029,7 +1250,7 @@ function drawEnv(){
   const font = '"Malgun Gothic","Apple SD Gothic Neo","Nanum Myeongjo",serif';
 
   if(envSide === 'front'){
-    const p = (PHRASES[S.occ] || PHRASES.wedding)[+$('#envPhrase').value] || ['祝結婚','축결혼'];
+    const p = currentPhrase();
     const chars = p[0].split('').filter(c => c !== ' ');
     const size = chars.length > 5 ? 44 : 62;
     const gap = size * 1.28;
@@ -1050,10 +1271,10 @@ function drawEnv(){
     ctx.beginPath(); ctx.moveTo(0, H*0.18); ctx.lineTo(W, H*0.18); ctx.stroke();
     ctx.setLineDash([]);
 
-    const name = ($('#envName').value.trim() || '홍길동');
-    const org = $('#envOrg').value.trim();
-    const group = $('#envGroup').checked;
-    const amt = parseFloat($('#envAmt').value);
+    const name = ($('envName').value.trim() || '홍길동');
+    const org = $('envOrg').value.trim();
+    const group = $('envGroup').checked;
+    const amt = parseFloat($('envAmt').value);
 
     /* 이름 — 왼쪽 아래 세로쓰기 */
     ctx.textAlign = 'center'; ctx.fillStyle = ink;
@@ -1084,30 +1305,31 @@ function drawEnv(){
   }
 
   /* 한자 금액 안내 */
-  const amt2 = parseFloat($('#envAmt').value);
-  const hj2 = hanjaMan(amt2);
-  $('#envHanja').innerHTML = hj2
+  const hj2 = hanjaMan(parseFloat($('envAmt').value));
+  $('envHanja').innerHTML = hj2
     ? '봉투에 쓴다면 <b>' + esc(hj2) + '</b> 이라고 씁니다. 숫자를 고쳐 쓰지 못하도록 갖은자를 쓰는 것이 원칙이지만, 요즘은 적지 않는 경우가 더 많습니다.'
     : '금액을 넣으면 봉투에 쓰는 한자 표기를 보여 드립니다. 비워 두면 봉투에 금액을 쓰지 않습니다.';
-
-  /* 저장용 이미지 */
-  if(cv.toBlob){
-    cv.toBlob(b => {
-      if(!b) return;
-      const a = $('#envDl');
-      if(a.dataset.url) URL.revokeObjectURL(a.dataset.url);
-      const u = URL.createObjectURL(b);
-      a.dataset.url = u; a.href = u;
-      a.download = (OCC[S.occ].term) + '_봉투_' + (envSide === 'front' ? '앞면' : '뒷면') + '.png';
-    }, 'image/png');
-  }
+  $('envInfo').textContent = (envSide === 'front' ? '앞면 · ' + currentPhrase()[0] : '뒷면 · 이름 자리');
+  mbarText();
 }
-bindSeg('#segSide', v => { envSide = v; drawEnv(); });
-['#envPhrase','#envName','#envOrg','#envAmt'].forEach(s => {
-  $(s).addEventListener('input', drawEnv);
-  $(s).addEventListener('change', drawEnv);
-});
-$('#envGroup').addEventListener('change', drawEnv);
+/* 저장은 누를 때 한 번만 그림을 만든다 — 링크에 blob 을 미리 물려 두면 앱 안 브라우저에서 조용히 죽는다 */
+function saveEnv(btn){
+  const cv = $('envcv');
+  if(!cv.toBlob){ toast('이 브라우저는 그림 저장을 지원하지 않습니다.'); return; }
+  const side = envSide === 'front' ? '앞면' : '뒷면';
+  btn.disabled = true;
+  cv.toBlob(b => {
+    btn.disabled = false;
+    if(!b){ toast('그림을 만들지 못했습니다. 다시 눌러 주세요.'); return; }
+    download(b, OCC[S.occ].term + '_봉투_' + side + '.png');
+    const shown = AD.done('봉투 ' + side + ' 견본을 저장했습니다. 이렇게 옮겨 쓰면 됩니다.', [
+      '사진을 보며 <b>봉투에 손으로</b> 옮겨 쓰세요. 인쇄해 붙이는 것보다 예의 바릅니다.',
+      '이름은 <b>뒷면 왼쪽 아래에 세로로</b>, 소속은 이름 오른쪽에 작게 적습니다.',
+      '금액을 적는다면 <b>갖은자</b>(壹·貳·參)로 — 고쳐 쓸 수 없게 합니다.'
+    ]);
+    if(!shown) toast('봉투 ' + side + ' 이미지를 저장했습니다');
+  }, 'image/png');
+}
 
 /* ══════════════════ 기록(장부) ══════════════════ */
 const LKEY = 'gyeongjosa_ledger_v1';
@@ -1120,88 +1342,763 @@ function loadLedger(){
   if(!Array.isArray(LG)) LG = [];
 }
 function saveLedger(){
-  try{ localStorage.setItem(LKEY, JSON.stringify(LG)); }
-  catch(_){ toast('저장 공간이 부족해 기록하지 못했습니다'); }
+  try{ localStorage.setItem(LKEY, JSON.stringify(LG)); return true; }
+  catch(_){ toast('이 브라우저에는 기록을 저장할 수 없습니다'); return false; }
 }
 const OCCL = {wedding:'결혼식', funeral:'장례식', firstbd:'돌잔치', opening:'개업·승진', etc:'그 밖'};
+function newId(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
 function renderLedger(){
   const rows = LG.slice().sort((a,b) => (b.date||'').localeCompare(a.date||''));
   if(!rows.length){
-    $('#lgWrap').innerHTML = '<div class="empty">아직 기록이 없습니다.<br>낸 돈과 받은 돈을 적어 두면 다음 자리에서 그대로 꺼내 쓸 수 있습니다.</div>';
+    $('lgWrap').innerHTML = '<div class="empty">아직 기록이 없습니다.<br>낸 돈과 받은 돈을 적어 두면 다음 자리에서 그대로 꺼내 쓸 수 있습니다.</div>';
   } else {
-    $('#lgWrap').innerHTML = '<table><thead><tr><th>구분</th><th>이름</th><th>자리</th>' +
-      '<th style="text-align:right">금액</th><th>날짜</th><th></th></tr></thead><tbody>' +
-      rows.map(x => '<tr class="io-' + x.io + '"><td><span class="pill">' + (x.io === 'in' ? '받음' : '냄') + '</span></td>' +
-        '<td class="name">' + esc(x.name || '-') + '</td><td>' + esc(OCCL[x.occ] || '-') + '</td>' +
-        '<td class="num">' + x.amt + '만원</td><td>' + esc(x.date || '-') + '</td>' +
-        '<td><button class="mini danger" type="button" data-del="' + x.id + '">삭제</button></td></tr>').join('') +
-      '</tbody></table>';
+    $('lgWrap').innerHTML = '<ul class="lglist">' + rows.map(x =>
+      '<li class="io-' + x.io + '"><span class="pill">' + (x.io === 'in' ? '받음' : '냄') + '</span>' +
+      '<div class="who"><b>' + esc(x.name || '-') + '</b><small>' + esc(OCCL[x.occ] || '-') + ' · ' + esc(x.date || '-') + '</small></div>' +
+      '<span class="am">' + x.amt + '만원</span>' +
+      '<button class="mini danger" type="button" data-del="' + x.id + '" aria-label="' + esc(x.name) + ' 기록 삭제">삭제</button></li>').join('') + '</ul>';
   }
   const out = LG.filter(x => x.io === 'out').reduce((s, x) => s + x.amt, 0);
   const inn = LG.filter(x => x.io === 'in').reduce((s, x) => s + x.amt, 0);
-  $('#lgTot').innerHTML =
+  $('lgTot').innerHTML =
     '<div><b>내가 낸 돈</b><span>' + out + '만원</span></div>' +
-    '<div><b>내가 받은 돈</b><span>' + inn + '만원</span></div>' +
-    '<div><b>기록</b><span>' + LG.length + '건</span></div>';
+    '<div><b>내가 받은 돈</b><span>' + inn + '만원</span></div>';
+  $('lgInfo').textContent = LG.length + '건';
+  mbarText();
 }
-bindSeg('#segIo', v => { lgIo = v; });
-$('#lgAdd').addEventListener('click', () => {
-  const name = $('#lgName').value.trim();
-  const amt = parseFloat($('#lgAmt').value);
-  if(!name){ toast('이름을 적어 주세요'); $('#lgName').focus(); return; }
-  if(!isFinite(amt) || amt <= 0){ toast('금액을 적어 주세요'); $('#lgAmt').focus(); return; }
-  LG.push({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-            io: lgIo, name, occ: $('#lgOcc').value, amt: Math.round(amt * 10) / 10,
-            date: $('#lgDate').value || new Date().toISOString().slice(0, 10) });
-  saveLedger(); renderLedger();
-  $('#lgName').value = ''; $('#lgAmt').value = '';
-  toast('기록했습니다');
-});
-$('#lgWrap').addEventListener('click', e => {
-  const b = e.target.closest('[data-del]'); if(!b) return;
-  LG = LG.filter(x => x.id !== b.dataset.del);
-  saveLedger(); renderLedger(); toast('지웠습니다');
-});
-$('#lgClear').addEventListener('click', () => {
-  if(!LG.length){ toast('지울 기록이 없습니다'); return; }
-  if(!confirm('기록 ' + LG.length + '건을 모두 지웁니다. 되돌릴 수 없습니다.')) return;
-  LG = []; saveLedger(); renderLedger(); toast('전체를 지웠습니다');
-});
-$('#lgCsv').addEventListener('click', () => {
+function saveCsv(){
   if(!LG.length){ toast('내보낼 기록이 없습니다'); return; }
   const head = '구분,이름,자리,금액(만원),날짜\n';
   const body = LG.map(x => [x.io === 'in' ? '받음' : '냄', x.name, OCCL[x.occ] || '', x.amt, x.date]
     .map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
-  const blob = new Blob(['﻿' + head + body], {type:'text/csv;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = '경조사비_기록.csv';
-  a.textContent = 'CSV';
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  toast('CSV를 내려받았습니다');
-});
-$('#btnSave').addEventListener('click', () => {
+  /* 엑셀이 한글을 깨뜨리지 않게 맨 앞에 BOM 을 붙인다 */
+  const blob = new Blob([String.fromCharCode(0xFEFF) + head + body], {type:'text/csv;charset=utf-8'});
+  download(blob, '경조사비_기록_' + todayISO() + '.csv');
+  const shown = AD.done('기록 ' + LG.length + '건을 CSV 파일로 저장했습니다.', [
+    '<b>엑셀·구글 시트</b>에서 바로 열립니다. 한글이 깨지지 않게 저장했습니다.',
+    '이 도구의 기록은 <b>이 브라우저에만</b> 있습니다. 가끔 내려받아 보관하세요.',
+    '결혼식 축의금 기록은 <b>방명록·하객 명부와 함께</b> 두면 자금 출처 증빙이 됩니다.'
+  ]);
+  if(!shown) toast('CSV를 저장했습니다');
+}
+
+/* ════════════════════════════════════════════════════════════
+   결과 저장 — 그림(PNG) · 글로 복사 · 링크
+   그림은 화면을 캡처하지 않고 다시 그린다 — 광고·단추가 섞이지 않고, 화면 폭에 상관없이 같은 모양이 나온다.
+   그림·글에는 사이트 주소를 넣지 않는다(이름표처럼 남기지 않기)
+   ════════════════════════════════════════════════════════════ */
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const SHOT_W = 760;
+
+/* 근거 줄의 <b> 를 떼고 글자만 */
+function plain(h) { return String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"); }
+function whyLines(r) {
+  return r.why.map(w => w === 'CAP' ? '청탁금지법에 걸려 현금 5만원에서 멈췄습니다 — 더 내면 받는 쪽이 곤란해집니다' : plain(w));
+}
+/* 지금 고른 것을 한 줄로 — 「결혼식 · 같은 팀 동료 · 참석 2명 · 일반 예식장」 */
+function pickLine() {
+  const occ = OCC[S.occ], p = [occ.label, relName()];
+  if (S.occ === 'funeral') p.push((WHOSE.find(w => w.id === S.whose) || WHOSE[0]).l);
+  if (S.attend === 'yes') {
+    p.push('참석 ' + S.guests + '명');
+    const m = occ.meals[S.mealIdx];
+    if (m) p.push(m.v === -1 ? '식대 ' + mealCost() + '만원' : m.l === '모르겠어요' ? '식대 ' + m.s : m.l);
+  } else p.push(S.attend === 'no' ? '불참' : '화환·조화만');
+  if (S.recv > 0) p.push('예전에 ' + S.recv + '만원 받음');
+  if (S.official) p.push('청탁금지법 대상');
+  if (S.tight) p.push('부담 줄이기');
+  return p.join(' · ');
+}
+
+/* 긴 줄은 폭에 맞춰 자른다 — 한국어는 띄어쓰기 단위, 그래도 길면 글자 단위 */
+function wrapText(x, s, maxW) {
+  const out = []; let cur = '';
+  s.split(' ').forEach(word => {
+    const t = cur ? cur + ' ' + word : word;
+    if (x.measureText(t).width <= maxW) { cur = t; return; }
+    if (cur) out.push(cur);
+    cur = word;
+    while (x.measureText(cur).width > maxW) {
+      let i = cur.length;
+      while (i > 1 && x.measureText(cur.slice(0, i)).width > maxW) i--;
+      out.push(cur.slice(0, i)); cur = cur.slice(i);
+    }
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+
+function drawShot(sc) {
+  const r = compute(), occ = OCC[S.occ];
+  const cv = $('shot'), x = cv.getContext('2d');
+  const L = 34, Rr = SHOT_W - 30, W = Rr - L;
+  /* 높이를 먼저 잰다 — 근거 줄이 몇 줄로 접힐지 알아야 캔버스 크기가 정해진다 */
+  x.font = '600 14px ' + FONT;
+  const lines = whyLines(r);
+  const why = lines.map(s => wrapText(x, s, W - 26));
+  x.font = '700 14px ' + FONT;
+  const sub = wrapText(x, pickLine(), W);
+  const note = r.wreath ? (r.official ? '청탁금지법 — 화환·조화는 10만원까지, 현금을 함께 보내면 합해서 10만원 이내(현금은 5만원까지)' : '')
+    : r.capped ? '공직자등이 직무와 관련해 받을 수 있는 축의금·조의금은 현금 5만원까지입니다'
+    : (S.attend === 'yes' && r.mealTotal > r.amt) ? '식대가 권장 금액보다 큽니다 — 참석하지 않고 마음만 전해도 실례가 아닙니다' : '';
+  x.font = '700 13px ' + FONT;
+  const noteL = note ? wrapText(x, note, W - 24) : [];
+  let h = 60 + 16 + sub.length * 21 + 14 + 128 + (r.wreath || r.capped ? 0 : 84) + 40;
+  why.forEach(ls => { h += ls.length * 21 + 8; });
+  if (noteL.length) h += 18 + noteL.length * 19 + 14;
+  h += 64;
+
+  cv.width = Math.round(SHOT_W * sc); cv.height = Math.round(h * sc);
+  x.setTransform(sc, 0, 0, sc, 0, 0);
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, SHOT_W, h);
+  const gr = x.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#d6336c'); gr.addColorStop(1, '#e8590c');
+  x.fillStyle = gr; x.fillRect(0, 0, 7, h);
+
+  let y = 30;
+  const put = (s, px, weight, color, align, xx) => {
+    x.font = weight + ' ' + px + 'px ' + FONT;
+    x.fillStyle = color; x.textAlign = align || 'left'; x.textBaseline = 'alphabetic';
+    x.fillText(s, xx === undefined ? L : xx, y);
+  };
+  y += 30; put(occ.term + ' 얼마 낼까', 26, '800', '#2a1a20');
+  y += 16;
+  sub.forEach(s => { y += 21; put(s, 14, '700', '#7a5d66'); });
+  y += 14;
+
+  /* 큰 금액 상자 */
+  x.fillStyle = '#fff5f8'; x.strokeStyle = '#f3d3de'; x.lineWidth = 1;
+  x.beginPath(); x.rect(L, y, W, 112); x.fill(); x.stroke();
+  const top = y;
+  const kind = r.wreath ? '현금 대신' : r.capped ? '청탁금지법 상한' : r.tightened ? '부담을 줄인 최소선' : '권장 ' + occ.term;
+  y = top + 30; put(kind, 14, '800', '#7a5d66', 'center', L + W / 2);
+  y = top + 78; put(r.wreath ? '화환·조화' : r.amt + '만원', 42, '900', '#d6336c', 'center', L + W / 2);
+  y = top + 100;
+  if (r.wreath) put('8~12만원선 · 리본에 소속과 이름', 12.5, '700', '#9a7d86', 'center', L + W / 2);
+  else if (r.capped) put('공직자등 경조사비 현금 상한', 12.5, '700', '#9a7d86', 'center', L + W / 2);
+  else if (r.mealTotal > 0) put('식대 ' + Math.round(r.mealTotal) + '만원 이상', 12.5, '700', '#9a7d86', 'center', L + W / 2);
+  y = top + 128;
+
+  /* 적게 · 권장 · 더 */
+  if (!r.wreath && !r.capped) {
+    const cells = [{ b: '적게 내도 되는 선', v: r.lo }, { b: '권장', v: r.amt, pick: true }, { b: '더 챙기고 싶다면', v: r.hi }]
+      .filter(c => c.pick || c.v !== r.amt);
+    const gap = 10, cw = (W - gap * (cells.length - 1)) / cells.length, cy = y;
+    cells.forEach((c, i) => {
+      const cx = L + i * (cw + gap);
+      x.fillStyle = c.pick ? '#ffe3ec' : '#faf6f7'; x.strokeStyle = c.pick ? '#d6336c' : '#eadde1';
+      x.beginPath(); x.rect(cx, cy, cw, 64); x.fill(); x.stroke();
+      y = cy + 24; put(c.b, 12, '700', c.pick ? '#d6336c' : '#8a7078', 'center', cx + cw / 2);
+      y = cy + 50; put(c.v + '만원', 20, '900', '#2a1a20', 'center', cx + cw / 2);
+    });
+    y = cy + 84;
+  }
+
+  y += 22; put('이렇게 정했습니다', 13.5, '800', '#d6336c');
+  y += 8; x.strokeStyle = '#f3d3de'; x.beginPath(); x.moveTo(L, y); x.lineTo(Rr, y); x.stroke();
+  y += 10;
+  why.forEach((ls, i) => {
+    const cap = lines[i].indexOf('청탁금지법') === 0;
+    ls.forEach((s, j) => {
+      y += 21;
+      if (j === 0) put(cap ? '!' : '✓', 13, '900', cap ? '#c2410c' : '#d6336c', 'left', L + 4);
+      put(s, 14, '600', cap ? '#c2410c' : '#3b2a30', 'left', L + 26);
+    });
+    y += 8;
+  });
+  if (noteL.length) {
+    y += 18;
+    x.fillStyle = '#fff4e6'; x.beginPath(); x.rect(L, y - 4, W, noteL.length * 19 + 16); x.fill();
+    noteL.forEach(s => { y += 19; put(s, 13, '700', '#b45309', 'left', L + 12); });
+    y += 14;
+  }
+  y += 34; put('설문과 관례를 정리한 참고값입니다. 지역·집안·직장 분위기에 따라 달라질 수 있어요.', 12, '600', '#9a7d86');
+  return cv;
+}
+
+function fileName(ext) {
+  const r = compute(), d = new Date();
+  const amt = r.wreath ? '화환' : r.amt + '만원';
+  return OCC[S.occ].term + '_' + amt + '_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.' + ext;
+}
+
+function saveImg() {
+  const cv = drawShot(2);
+  const go = blob => {
+    download(blob, fileName('png'));
+    AD.done('계산 결과를 그림으로 저장했습니다.', [
+      '휴대폰은 <b>다운로드</b> 폴더나 사진 앱을 확인하세요.',
+      '같이 가는 사람에게 카톡으로 보내 <b>금액을 맞춰 보기</b> 좋습니다.',
+      '자리나 인원을 바꾸면 다시 저장할 수 있어요.']);
+  };
+  if (cv.toBlob) cv.toBlob(b => b ? go(b) : toast('그림을 만들지 못했습니다.'), 'image/png');
+  else toast('이 브라우저에서는 그림 저장이 안 됩니다.');
+}
+
+/* ── 글로 복사 ── */
+function shotText() {
+  const r = compute(), occ = OCC[S.occ], L = [];
+  L.push('[' + occ.term + ' 얼마 낼까]');
+  L.push(pickLine());
+  L.push('');
+  if (r.wreath) L.push('■ 현금 대신 화환·조화 (8~12만원선)');
+  else {
+    L.push('■ ' + (r.capped ? '청탁금지법 상한' : '권장 ' + occ.term) + '  ' + r.amt + '만원');
+    if (!r.capped) {
+      const o = [];
+      if (r.lo !== r.amt) o.push('적게 내도 되는 선 ' + r.lo + '만원');
+      if (r.hi !== r.amt) o.push('더 챙기고 싶다면 ' + r.hi + '만원');
+      if (o.length) L.push('  · ' + o.join(' · '));
+    }
+  }
+  L.push('');
+  L.push('■ 이렇게 정했습니다');
+  whyLines(r).forEach(s => L.push('  · ' + s));
+  L.push('');
+  L.push('※ 설문과 관례를 정리한 참고값입니다. 지역·집안·직장 분위기에 따라 달라질 수 있어요.');
+  return L.join('\n');
+}
+function copyResult() {
+  copyText(shotText(), () => AD.done('계산 내용을 복사했습니다.', [
+    '메모장·카카오톡에 <b>붙여넣기</b> 하세요.',
+    '권장 금액과 그렇게 정한 이유가 함께 들어갑니다.']));
+}
+/* ── 링크 ── 고른 것만 담고, 적어 둔 이름은 넣지 않는다 */
+function shareLink() {
+  const url = shareUrl();
   const r = compute();
-  if(r.wreath){ toast('화환·조화는 금액이 없어 기록하지 않습니다'); return; }
-  const name = $('#who').value.trim();
-  if(!name){ toast('위에 상대 이름을 적으면 기록할 수 있습니다'); $('#who').focus(); return; }
-  LG.push({ id:'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-            io:'out', name, occ:S.occ, amt:r.amt, date:new Date().toISOString().slice(0, 10) });
-  saveLedger(); renderLedger();
-  toast(name + ' · ' + r.amt + '만원을 기록했습니다');
-});
+  const done = () => AD.done('링크를 복사했습니다.', [
+    '고른 자리·관계·인원이 <b>링크에 담겨</b> 있습니다(이름은 담기지 않아요).',
+    '받은 사람이 열면 같은 결과가 바로 보여요.',
+    '같이 가는 사람과 <b>금액을 맞출 때</b> 쓰세요.']);
+  if (navigator.share) {
+    navigator.share({ title: OCC[S.occ].term + ' 계산 결과', text: OCC[S.occ].term + ' ' + (r.wreath ? '화환·조화' : r.amt + '만원') + ' · ' + relName(), url: url })
+      .then(() => AD.done('링크를 보냈습니다.', ['받은 사람이 열면 같은 결과가 바로 보입니다.']), () => { /* 사용자가 취소 */ });
+    return;
+  }
+  copyText(url, done);
+}
+
+/* ════════════════════════════════════════════════════════════
+   앱 안 브라우저(네이버·카카오톡·라인…) — WebView 는 파일 내려받기를 못 한다
+     ① 저장은 blob: 대신 data: 주소로 시도한다
+     ② 열자마자 창을 띄워 「다른 브라우저로 열기」를 안내한다 —
+        기록은 그 앱 안 저장소에만 남아 크롬으로 옮기면 보이지 않는다
+     ③ 아이폰은 사파리를 강제로 열 수 없어 주소 복사 + 메뉴 안내로 간다
+   ════════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent || '';
+const IA = {
+  naver: /NAVER\(inapp/i.test(UA),
+  kakao: /KAKAOTALK/i.test(UA),
+  line: /\bLine\//i.test(UA),
+  ios: /iPhone|iPad|iPod/i.test(UA),
+  android: /Android/i.test(UA)
+};
+IA.on = IA.naver || IA.kakao || IA.line ||
+  /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
+  (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
+
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
+function externalUrl() {
+  const url = location.href;
+  if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
+  if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
+    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
+}
+function copyAddr(guide) {
+  copyText(location.href, () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 화면의 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200));
+}
+
+function download(blob, name) {
+  if (IA.on) { downloadInApp(blob, name); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+/* 앱 안에서는 blob: 이 통하지 않아 data: 주소로 바꿔 넘긴다.
+   base64 는 원본의 4/3 배라 아주 큰 파일은 시도하지 않고 안내로 돌린다(봉투 그림·CSV 는 수십 KB) */
+function downloadInApp(blob, name) {
+  if (blob.size > 10 * 1024 * 1024) { toast('앱 안에서는 10MB가 넘는 파일을 저장할 수 없습니다. 위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.', 5200); return; }
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const fr = new FileReader();
+  fr.onload = () => { try { go(fr.result); } catch (e) { /* 안내로 넘어간다 */ } };
+  fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. 위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.', 5200);
+  fr.readAsDataURL(blob);
+}
+
+/* 앱 안에서 열렸으면 창을 띄운다.
+   계산은 되지만 봉투 그림·CSV 는 받을 수 없고, 기록은 그 앱 안 저장소에만 남는다 */
+function initInApp() {
+  if (!IA.on) return;
+  const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+  const copyOnly = IA.ios && !IA.kakao && !IA.line;   /* 아이폰은 사파리를 강제로 열 수 없다 */
+  /* 카카오·라인은 앱의 자체 통로(kakaotalk:// · openExternalBrowser)로 기본 브라우저가 열린다.
+     크롬을 콕 집어 여는 것은 안드로이드 intent:// 뿐이라 단추 문구와 순서를 나눈다 */
+  const chromeIntent = IA.android && !IA.kakao && !IA.line;
+
+  document.body.classList.add('inapp');
+  $('iaMsg').textContent = app + ' 안에서는 그림·봉투 저장이 안 될 수 있어요.';
+  $('doneInapp').classList.remove('hide');
+
+  $('iaDesc').innerHTML = '<b>' + app + '</b> 안에서 열렸습니다. 금액 계산은 되지만 ' +
+    '<b>결과 그림·봉투 이미지·기록 CSV는 저장되지 않을 수 있고</b>, 「주고받은 기록」도 <b>이 앱 안에만</b> 남아 ' +
+    '크롬·사파리에서는 보이지 않습니다. <b>기록하기 전에</b> 브라우저를 옮겨 주세요.';
+  const steps = copyOnly
+    ? ['아래 <b>주소 복사</b>를 누르세요.',
+       '오른쪽 아래 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르거나, <b>사파리</b> 주소창에 붙여 넣으세요.']
+    : chromeIntent
+      ? ['아래 <b>크롬에서 열기</b>를 누르세요.',
+         '크롬이 없으면 오른쪽 위 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.']
+      : ['아래 <b>다른 브라우저로 열기</b>를 누르세요.',
+         '열리지 않으면 ' + (IA.ios ? '화면의' : '오른쪽 위') + ' <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.'];
+  $('iaSteps').innerHTML = steps.map(t => '<li>' + t + '</li>').join('');
+  const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
+  $('iaGo').textContent = label;
+  $('iaGo2').textContent = label;
+  $('doneGo').textContent = label;
+  $('iaSub').textContent = copyOnly
+    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
+    : '금액 계산은 그대로 됩니다. 기록은 이 앱 안에만 남으니 쓰기 전에 옮기면 좋아요.';
+
+  /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다(막는 창은 열 때마다 뜬다) */
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('gift_money.iahide') === '1'; } catch (e) { /* 무시 */ }
+  if (hidden) document.body.classList.remove('inapp');
+  /* 계산은 앱 안에서도 된다 — 막는 창은 띄우지 않고, 파일 저장만 data: 주소로 돌려 받는다(downloadInApp) */
+}
+/* 창이 떠 있는 동안에는 뒤쪽 입력칸을 아예 만지지 못하게 한다 */
+function lockInApp(on) {
+  document.body.classList.toggle('ia-lock', on);
+  const w = document.querySelector('.wrap');
+  if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
+  if (!on) $('iaModal').blur();
+}
+/* 아이폰에서 주소를 복사했으면 창 안에서 바로 알려 준다 — 토스트는 창 위에 잠깐 떴다 사라진다 */
+function iaCopied() {
+  $('iaDesc').innerHTML = '주소를 <b>복사했습니다.</b> 이제 <b>사파리</b>를 열고 주소창에 붙여 넣으세요.';
+  $('iaSteps').innerHTML = '<li>홈 화면에서 <b>사파리</b>를 엽니다.</li>' +
+    '<li>주소창을 길게 눌러 <b>붙여넣기</b> 하세요.</li>' +
+    '<li>또는 이 화면 오른쪽 아래 <b>메뉴</b> → 「다른 브라우저로 열기」.</li>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   광고 (카카오 애드핏) — 자리는 여기 한 곳에서만 만든다
+   · 한 화면 3곳 (애드핏 운영정책: 한 페이지 4개 초과 게재 금지 · 본문 320×100 은 뺐다)
+     모바일 ① 맨 위 320×50 ② 저장 완료 카드 300×250 ③ 하단 오버형 320×50
+     PC     ① 맨 위 320×50 ② 옆 칸 맨 위 320×50 ③ 저장 완료 카드 300×250
+   · ins 는 자리마다 미리 만들어 두고 ba.min.js 는 맨 끝에 한 번만 부른다 —
+     애드핏 로더는 자기가 뜰 때 있는 ins 만 읽어서, 뒤늦게 넣은 ins 는 빈 채로 남는다
+   · 고르는 칸과 결과·저장 카드가 화면에 있는 동안에는 오버형을 내려 둔다(핵심 행동 중 광고 노출 금지 · 단추 옆 오클릭 방지)
+   · 저장 완료 광고는 창으로 덮지 않고 본문에 카드로 펼친다(「콘텐츠를 덮거나 가리는 영역에 광고 배치 금지」)
+   · 앱 안에서 막는 창이 떠 있으면 광고를 부르지 않는다
+   ※ 단위 ID 는 애드핏에서 크기별로 따로 발급받아 아래 units 에만 적으면 된다.
+     DAN-XXXX… 로 남아 있는 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다.
+     같은 ID 를 한 화면에 함께 뜨는 두 자리에 쓰면 두 번 노출되어 정책 위반이다. */
+const AD = {
+  /* 애드핏 배너 크기는 160×600 · 250×250 · 300×250 · 320×100 · 320×50 · 728×90 뿐인데,
+     이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
+  units: {
+    top:     { id: 'DAN-N70re29WUwnG4RwV', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-dFxNdXsNayYqhKgP', w: 320, h: 50 },   /* PC 옆 칸 맨 위(결과 카드 위) */
+    done:    { id: 'DAN-qob7rNhLweCqPOs1', w: 300, h: 250 },  /* 저장 완료 카드 */
+    anchor:  { id: 'DAN-QRLsEJEkEzU9rbdN', w: 320, h: 50 }    /* 모바일 하단 오버형 */
+  },
+  iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
+  popup: true,      /* 저장 완료 카드 */
+  overlay: true,    /* 하단 오버형 */
+  init() {
+    if (this.started) return;
+    this.started = true;
+    this.off = window.top !== window.self && !this.iframeOk;
+    this.pc = window.matchMedia('(min-width:980px)').matches;
+    if (this.off) { document.body.classList.add('no-ad'); return; }  /* 빈 자리가 남지 않게 접는다 */
+    this.put($('ad-top'), 'top');
+    if (this.pc) this.put($('ad-side'), 'side_pc');
+    /* 숨어 있는 자리(하단 오버형·저장 완료 카드)는 화면에 나온 다음에 부른다 —
+       안 보이는 동안 부르면 보는 사람 없이 노출만 잡히고, 애드핏도 「노출수를 인위적으로 늘리는 수단」을 금지한다 */
+    this.load();
+  },
+  /* 자리에 ins 를 만들어 둔다. 단위 ID 를 아직 안 넣었으면 점선 자리만 그리고 요청은 보내지 않는다.
+     높이는 min-height 로 — 내려온 광고가 적어 놓은 높이보다 길어도 잘리지 않게 */
+  put(box, key, preload) {
+    const u = this.units[key];
+    if (!box || !u || box.dataset.ad) return;
+    if (document.querySelectorAll('ins.kakao_ad_area').length >= 4) return;
+    box.dataset.ad = key;
+    box.style.width = u.w + 'px';
+    if (/XXXX/.test(u.id)) { box.style.height = u.h + 'px'; box.innerHTML = '<div class="ad-ph">광고 ' + u.w + ' × ' + u.h + '</div>'; return; }
+    box.style.minHeight = u.h + 'px';
+    /* 광고가 안 내려오면 빈 칸이 남는다 — 공식 콜백으로 접는다. 단위가 여럿이면 이름이 서로 달라야 한다 */
+    const fail = 'adNone_' + key;
+    window[fail] = () => {
+      box.classList.add('ad-none');
+      if (key === 'anchor') { this.closed = true; this.sync(); }
+      if (key === 'done') { const w = $('doneAd'); if (w) w.classList.add('ad-none'); }
+    };
+    const ins = document.createElement('ins');
+    ins.className = 'kakao_ad_area'; ins.style.display = 'none';
+    ins.setAttribute('data-ad-unit', u.id);
+    ins.setAttribute('data-ad-width', String(u.w));
+    ins.setAttribute('data-ad-height', String(u.h));
+    ins.setAttribute('data-ad-onfail', fail);
+    /* preload 를 켜면 애드핏이 「보이는 자리인가」 검사를 건너뛰고 0.7초마다 도는
+       preload 차례에 그려 넣는다 — 방금 펼친 자리를 바로 채우려고 쓴다 */
+    if (preload) ins.setAttribute('data-ad-preload', 'Y');
+    box.appendChild(ins);
+    this.need = true;
+  },
+  /* 숨어 있던 자리를 화면에 내놓은 뒤에 부른다. 기다리지 않게 render 도 한 번 찔러 준다 */
+  show(box, key) {
+    if (this.off || !this.started || !box || box.dataset.ad) return;
+    this.put(box, key, true);
+    this.load();
+    try {
+      const ins = box.querySelector('ins');
+      if (ins && window.adfit && typeof window.adfit.render === 'function') window.adfit.render(ins);
+    } catch (e) { /* 안 되면 0.7초 뒤 preload 차례가 채운다 */ }
+  },
+  load() {
+    if (!this.need || this.loaded) return;
+    this.loaded = true;
+    const s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+    document.body.appendChild(s);
+  },
+  onScreen(el) {
+    if (!el || el.classList.contains('hide')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  },
+  /* 하단 오버형 — 아래쪽 안내 글(계산 방법·청탁금지법·봉투 쓰는 법·자주 묻는 것)을 읽는 구간에서만 올라온다.
+     입력 카드·결과·완료 카드 가운데 하나라도 화면에 보이면 내린다 */
+  sync(barOn) {
+    if (this.off || this.pc || !this.overlay || !this.started) return;
+    const modal = document.body.classList.contains('ia-lock');
+    const ae = document.activeElement;
+    const typing = !!(ae && ae.closest && (ae.closest('#form') || ae.closest('#side')) &&
+      (/^(SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range|color)$/.test(ae.type))));
+    const working = workCards().some(el => this.onScreen(el));
+    const show = !this.closed && !barOn && !modal && !typing && !working && window.scrollY > 320;
+    const was = document.body.classList.contains('anch');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    $('anchor').classList.toggle('on', show);
+    document.body.classList.toggle('anch', show);
+    /* 이미 맨 아래였으면 늘어난 여백만큼 다시 내려 마지막 줄이 바에 가리지 않게 */
+    if (show && !was && atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (show) this.show($('ad-anchor'), 'anchor');
+  },
+  /* 저장이 끝나면 미리보기 밑(PC 는 옆 칸)에 결과 카드를 펼치고 그쪽을 보여 준다 — 창으로 덮지 않는다 */
+  done(msg, steps) {
+    if (!this.popup) { toast(msg, 3200); return true; }
+    $('doneMsg').textContent = msg;
+    $('doneSteps').innerHTML = (steps || []).map(x => '<li>' + x + '</li>').join('');
+    $('doneCard').classList.remove('hide');
+    if (!this.off) this.show($('ad-done'), 'done');
+    clearTimeout(this.goT);
+    this.goT = setTimeout(() => {
+      $('doneCard').scrollIntoView({ behavior: 'smooth', block: this.pc ? 'nearest' : 'center' });
+      updateMbar();
+    }, 250);
+    return true;
+  },
+  hideDone() { $('doneCard').classList.add('hide'); updateMbar(); }
+};
+
+/* ══════════════════ 탭 · 하단 바 ══════════════════ */
+const OUT = { calc: 'resCard', env: 'envCard', ledger: 'lgCard' };
+function setPane(p) {
+  PANE = p;
+  qsa('#tabs .tab').forEach(b => { const on = b.dataset.pane === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  qsa('[data-for]').forEach(el => el.classList.toggle('hide', el.dataset.for !== p));
+  $('doneCard').classList.add('hide');     /* 다른 탭의 저장 결과가 남아 있지 않게 */
+  if (p === 'env') drawEnv();
+  if (p === 'ledger') renderLedger();
+  mbarText();
+  updateMbar();
+}
+/* 휴대폰 하단 바 글자 — 지금 탭의 결과를 한 줄로 */
+function mbarText() {
+  if (PANE === 'calc') {
+    const r = compute();
+    $('mbarK').textContent = '권장 ' + OCC[S.occ].term;
+    $('mbarTxt').textContent = (r.wreath ? '화환·조화 8~12만원' : r.amt + '만원') + ' · ' + relName();
+    $('mbarGo').textContent = '결과 보기 ↓';
+  } else if (PANE === 'env') {
+    $('mbarK').textContent = '봉투 미리보기';
+    $('mbarTxt').textContent = currentPhrase()[0] + ' · ' + ($('envName').value.trim() || '홍길동');
+    $('mbarGo').textContent = '봉투 보기 ↓';
+  } else {
+    $('mbarK').textContent = '주고받은 기록';
+    $('mbarTxt').textContent = LG.length + '건';
+    $('mbarGo').textContent = '목록 보기 ↓';
+  }
+}
+/* 휴대폰: 입력칸을 내려가는 동안 결과가 화면 밖에 있으면 아래 바를 띄운다.
+   ※ requestAnimationFrame 으로 미루지 않는다 — 탭이 가려져 있으면 콜백이 멈춘다 */
+function updateMbar() {
+  const r = $(OUT[PANE]).getBoundingClientRect();
+  const on = $('form').getBoundingClientRect().top < 0 && r.top > window.innerHeight;
+  $('mbar').classList.toggle('on', on);
+  AD.sync(on);
+}
+
+/* ══════════════════ 자리 바꾸기 · 되돌리기 ══════════════════ */
+function setOcc(v) {
+  if (S.occ === v) return;
+  S.occ = v;
+  document.documentElement.dataset.occ = v;
+  S.mealIdx = 0;
+  qsa('[data-occseg]').forEach(h => markSeg(h, v));
+  $('rowWhose').classList.toggle('hide', v !== 'funeral');
+  $('labRel').textContent = (v === 'funeral') ? '상주와의 관계' : '상대와의 관계';
+  $('lgOcc').value = v;
+  fillMeal(); fillEnvPhrase(); drawEnv(); render();
+}
+function syncCalcUI() {
+  document.documentElement.dataset.occ = S.occ;
+  qsa('[data-occseg]').forEach(h => markSeg(h, S.occ));
+  $('rel').value = S.rel; $('whose').value = S.whose;
+  $('rowWhose').classList.toggle('hide', S.occ !== 'funeral');
+  $('labRel').textContent = (S.occ === 'funeral') ? '상주와의 관계' : '상대와의 관계';
+  markSeg($('segAttend'), S.attend); markSeg($('segGuests'), S.guests);
+  $('rowGuests').classList.toggle('hide', S.attend !== 'yes');
+  $('rowMeal').classList.toggle('hide', S.attend !== 'yes');
+  fillMeal();
+  $('mealCustom').value = OCC[S.occ].meals[S.mealIdx].v === -1 ? S.mealCustom : '';
+  $('recv').value = S.recv > 0 ? S.recv : '';
+  $('rowOld').classList.toggle('hide', S.recv <= 0);
+  $('oldRecv').checked = S.oldRecv; $('official').checked = S.official; $('tight').checked = S.tight;
+}
+/* 예시 — 누르면 그 조건으로 바로 계산한다(이름·기록은 건드리지 않는다) */
+const EX = {
+  couple:   { occ: 'wedding', rel: 'peer',   attend: 'yes', guests: 2, mealIdx: 1 },
+  funeral:  { occ: 'funeral', rel: 'friend', whose: 'parent', attend: 'yes', guests: 1, mealIdx: 0 },
+  official: { occ: 'wedding', rel: 'client', attend: 'yes', guests: 1, mealIdx: 0, official: true }
+};
+const EX_MSG = {
+  couple: '예시: 같은 팀 동료 결혼식에 부부가 함께 갑니다(일반 예식장).',
+  funeral: '예시: 친한 친구의 부모상에 조문 갑니다.',
+  official: '예시: 거래처 담당 공무원의 결혼식입니다(청탁금지법).'
+};
+function useEx(k) {
+  Object.assign(S, DEF, EX[k]);
+  $('who').value = ''; $('whoHit').innerHTML = '';
+  syncCalcUI(); fillEnvPhrase(); $('lgOcc').value = S.occ;
+  if (PANE !== 'calc') setPane('calc');
+  AD.hideDone();
+  render(); drawEnv();
+  toast(EX_MSG[k], 3200);
+  const card = $('resCard');
+  if (card.getBoundingClientRect().top > window.innerHeight - 120) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function resetAll() {
+  Object.assign(S, DEF);
+  $('mealCustom').value = ''; $('who').value = ''; $('whoHit').innerHTML = '';
+  $('envName').value = ''; $('envOrg').value = ''; $('envAmt').value = ''; $('envGroup').checked = false;
+  envSide = 'front'; markSeg($('segSide'), 'front');
+  syncCalcUI(); fillEnvPhrase();
+  $('lgOcc').value = S.occ;
+  AD.hideDone();
+  render(); drawEnv();
+  toast('처음 상태로 되돌렸습니다. 기록은 그대로 있습니다.');
+}
+
+/* 이름을 넣으면 기록에서 받은 금액을 찾아 준다 */
+function lookupWho() {
+  const name = $('who').value.trim();
+  const box = $('whoHit');
+  if (!name) { box.innerHTML = ''; return; }
+  const hit = LG.filter(x => x.io === 'in' && x.name === name).sort((a,b) => (b.date||'').localeCompare(a.date||''))[0];
+  if (!hit) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="note good"><b>' + esc(name) + '</b> 님에게 ' + (hit.date ? esc(hit.date) + '에 ' : '') +
+    '<b>' + hit.amt + '만원</b>을 받은 기록이 있습니다. <button class="mini" type="button" id="useHit" style="margin-left:6px;min-height:36px;padding:6px 12px">불러오기</button></div>';
+  $('useHit').onclick = () => {
+    $('recv').value = hit.amt; S.recv = hit.amt;
+    $('rowOld').classList.remove('hide'); render(); toast('받은 금액을 채웠습니다');
+  };
+}
 
 /* ══════════════════ 시작 ══════════════════ */
-loadLedger();
-fillRel(); fillWhose(); fillMeal(); fillEnvPhrase();
-$('#lgDate').value = new Date().toISOString().slice(0, 10);
-renderLedger();
-drawEnv();
-render();
+function init() {
+  loadLedger();
+  restore();
+  const fromLink = fromHash();
+  if (fromLink) {
+    hashLive = true;     /* 받은 링크는 손대기 전까지 주소에 그대로 둔다 */
+    const off = () => { hashLive = false; };
+    $('form').addEventListener('input', off, { once: true, capture: true });
+    $('form').addEventListener('click', off, { once: true, capture: true });
+  }
+  fillRel(); fillWhose(); fillMeal(); fillEnvPhrase();
+  $('lgDate').value = todayISO();
+
+  /* 탭 */
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b || b.dataset.pane === PANE) return;
+    setPane(b.dataset.pane);
+    const y = $('tabs').getBoundingClientRect().top + window.scrollY - 8;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
+  /* 계산 입력 */
+  qsa('[data-occseg]').forEach(h => h.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (b) setOcc(b.dataset.v);
+  }));
+  $('rel').addEventListener('change', e => { S.rel = e.target.value; render(); });
+  $('whose').addEventListener('change', e => { S.whose = e.target.value; render(); });
+  bindSeg($('segAttend'), v => {
+    S.attend = v;
+    const off = (v !== 'yes');
+    $('rowGuests').classList.toggle('hide', off);
+    $('rowMeal').classList.toggle('hide', off);
+    render(); updateMbar();
+  });
+  bindSeg($('segGuests'), v => { S.guests = +v; render(); });
+  $('segMeal').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    S.mealIdx = +b.dataset.v;
+    $('segMeal').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const custom = OCC[S.occ].meals[S.mealIdx].v === -1;
+    $('rowMealCustom').classList.toggle('hide', !custom);
+    if (custom) setTimeout(() => $('mealCustom').focus(), 30);
+    render();
+  });
+  $('mealCustom').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    S.mealCustom = isFinite(v) && v >= 0 ? Math.min(v, 50) : DEF.mealCustom;
+    render();
+  });
+  $('recv').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    S.recv = isFinite(v) && v > 0 ? v : 0;
+    $('rowOld').classList.toggle('hide', S.recv <= 0);
+    render();
+  });
+  $('oldRecv').addEventListener('change', e => { S.oldRecv = e.target.checked; render(); });
+  $('official').addEventListener('change', e => { S.official = e.target.checked; render(); });
+  $('tight').addEventListener('change', e => { S.tight = e.target.checked; render(); });
+  $('who').addEventListener('input', lookupWho);
+
+  /* 결과 저장 · 복사 · 링크 */
+  $('btnImg').addEventListener('click', saveImg);
+  $('btnCopy').addEventListener('click', copyResult);
+  $('btnShare').addEventListener('click', shareLink);
+  document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => useEx(b.dataset.ex)));
+
+  /* 결과 카드 단추 */
+  $('btnSave').addEventListener('click', () => {
+    const r = compute();
+    if (r.wreath) { toast('화환·조화는 금액이 없어 기록하지 않습니다'); return; }
+    const name = $('who').value.trim();
+    if (!name) { toast('위쪽 「상대 이름」을 적으면 기록할 수 있습니다'); $('who').focus(); return; }
+    LG.push({ id:newId(), io:'out', name, occ:S.occ, amt:r.amt, date:todayISO() });
+    if (!saveLedger()) { LG.pop(); return; }
+    renderLedger();
+    const shown = AD.done(name + ' 님 ' + OCC[S.occ].label + ' · ' + r.amt + '만원을 기록했습니다.', [
+      '「<b>주고받은 기록</b>」 탭에서 목록을 볼 수 있습니다.',
+      '상대가 내 경조사에 오면 「<b>내가 받았다</b>」로 적어 두세요. 다음에 이름을 넣으면 받은 금액이 자동으로 채워집니다.',
+      '기록은 <b>이 브라우저에만</b> 저장됩니다. 가끔 CSV로 내려받아 보관하세요.'
+    ]);
+    if (!shown) toast(name + ' · ' + r.amt + '만원을 기록했습니다');
+  });
+  $('btnEnv').addEventListener('click', () => {
+    const r = compute();
+    if (!r.wreath && r.amt) $('envAmt').value = r.amt;
+    setPane('env');
+    const y = $('tabs').getBoundingClientRect().top + window.scrollY - 8;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+  $('msgs').addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const item = (MSGS[S.occ] || [])[+b.dataset.copy]; if (!item) return;
+    copyText(item.m, () => toast('문구를 복사했습니다'));
+  });
+
+  /* 봉투 */
+  bindSeg($('segSide'), v => { envSide = v; drawEnv(); });
+  ['envPhrase','envName','envOrg','envAmt'].forEach(id => {
+    $(id).addEventListener('input', drawEnv);
+    $(id).addEventListener('change', drawEnv);
+  });
+  $('envGroup').addEventListener('change', drawEnv);
+  $('btnEnvSave').addEventListener('click', e => saveEnv(e.currentTarget));
+
+  /* 기록 */
+  bindSeg($('segIo'), v => { lgIo = v; });
+  $('lgAdd').addEventListener('click', () => {
+    const name = $('lgName').value.trim();
+    const amt = parseFloat($('lgAmt').value);
+    if (!name) { toast('이름을 적어 주세요'); $('lgName').focus(); return; }
+    if (!isFinite(amt) || amt <= 0) { toast('금액을 적어 주세요'); $('lgAmt').focus(); return; }
+    LG.push({ id:newId(), io:lgIo, name, occ:$('lgOcc').value, amt:Math.round(amt * 10) / 10,
+              date:$('lgDate').value || todayISO() });
+    if (!saveLedger()) { LG.pop(); return; }
+    renderLedger();
+    $('lgName').value = ''; $('lgAmt').value = '';
+    toast('기록했습니다 · 모두 ' + LG.length + '건');
+    lookupWho();
+  });
+  $('lgWrap').addEventListener('click', e => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    LG = LG.filter(x => x.id !== b.dataset.del);
+    saveLedger(); renderLedger(); lookupWho(); toast('지웠습니다');
+  });
+  $('lgClear').addEventListener('click', () => {
+    if (!LG.length) { toast('지울 기록이 없습니다'); return; }
+    if (!confirm('기록 ' + LG.length + '건을 모두 지웁니다. 되돌릴 수 없습니다.')) return;
+    LG = []; saveLedger(); renderLedger(); lookupWho(); toast('전체를 지웠습니다');
+  });
+  $('lgCsv').addEventListener('click', saveCsv);
+
+  $('btnReset').addEventListener('click', resetAll);
+
+  /* 휴대폰: 결과가 화면 밖이면 아래 바를 띄운다 (하단 오버형 광고도 같이 맞춘다) */
+  window.addEventListener('scroll', updateMbar, { passive: true });
+  $('form').addEventListener('focusin', updateMbar);
+  $('form').addEventListener('focusout', () => setTimeout(updateMbar, 0));
+  window.addEventListener('resize', updateMbar, { passive: true });
+  $('mbarGo').addEventListener('click', () => $(OUT[PANE]).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  $('doneHide').addEventListener('click', () => AD.hideDone());
+  $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(true); });
+
+  /* 앱 안 브라우저 — 막는 창·윗머리 띠·저장 완료 카드의 「다른 브라우저로 열기」 */
+  const goOut = () => { const u = externalUrl(); if (u) { location.href = u; return; } copyAddr(true); iaCopied(); };
+  $('iaGo').addEventListener('click', goOut);
+  $('iaGo2').addEventListener('click', goOut);
+  $('doneGo').addEventListener('click', goOut);
+  /* 계산만 볼 사람(또는 앱 판별이 틀린 경우)을 위한 좁은 문 */
+  $('iaStay').addEventListener('click', () => {
+    lockInApp(false);
+    AD.init();          /* 창이 떠 있는 동안 미뤄 둔 광고를 이제 부른다 */
+    updateMbar();
+    toast('봉투 이미지·CSV는 저장되지 않습니다. 받으려면 위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.', 5200);
+  });
+  $('iaX').addEventListener('click', () => {
+    document.body.classList.remove('inapp');
+    try { sessionStorage.setItem('gift_money.iahide', '1'); } catch (e) { /* 무시 */ }
+  });
+
+  initInApp();
+  AD.init();
+  syncCalcUI();
+  render();
+  drawEnv();
+  renderLedger();
+  setPane('calc');
+  if (fromLink) toast('링크에 담긴 조건으로 계산했습니다.', 3200);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 </script>
 </body>
 </html>
